@@ -90,7 +90,7 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Rows = Json.Document(Binary.Decompress(Binary.FromText(\"TZDLasNADEV/ZfC2weg1eizzB4UugxcmmbYGZxLcSaB/Xxx70e1BOle6p1N3bK3Uy1jPJb0hpHtZzqW28auk+22q7ac7pA77cAcGRwbNbuI7FSMOsQByC8eVUg/kToRiCBQZczcc0qn7aI/Lb2rTdc1J37fHsk5DTyHGasxiWdB4p56VLYSBQjVsowzsnDNxEKKK66Z+H5f15DlN9Xmbn+VaaltD5vIs87YZYSRu6kHCGXZfYLgbESgqq8v2FZgoAqMREzPvGaUsaaqf86NsVf23Z6QAxBwCYCwvD/QiRpAj1NYf9NUO9Nk8hzIRGDqQd8PwBw==\", BinaryEncoding.Base64), Compression.Deflate)),",
+                "    Rows = Json.Document(Binary.Decompress(Binary.FromText(\"TZBLasNAEESvMmgbI/o3/VnmBoEsjRbCniQCeWSUsSG3D4q0yPZRXVVd53P32lqp17FeSnpBSPeyXkpt42dJ92Wq7bs7pQ77cAcGRwbNbtkOKkYcYgHkFkEbpR7InQjFECgySTec0rl7b4/rT2rTbctJX8tj3dTQU4ixGrNYFjQ9qGdlC2GgUAPIO2Zg55yJgxA10279Nq5b5TlN9bnMz3IrtW0hc3mWeT+MMBI39SBhkb/+0AeGuxGBorKS7F+BiSIwGjEx2ZFRypqm+jE/yj7Vf/eMFICYQwCM7XAXMYIcoUahGnxozXMoE4Ghg3bD8As=\", BinaryEncoding.Base64), Compression.Deflate)),",
                 "    Source = Table.FromRows(Rows, {\"Contrast\", \"Estimate (points)\", \"95% CI lower\", \"95% CI upper\"}),",
                 "    Typed = Table.TransformColumnTypes(Source, {{\"Contrast\", type text}, {\"Estimate (points)\", type number}, {\"95% CI lower\", type number}, {\"95% CI upper\", type number}}, \"en-US\")",
                 "in Typed"

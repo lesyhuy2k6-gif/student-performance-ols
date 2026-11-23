@@ -136,7 +136,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Adjusted differences in exam score'"
+                  "Value": "'Adjusted differences in exam score | Contrasts use different units'"
                 }
               }
             },

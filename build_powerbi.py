@@ -142,7 +142,8 @@ def build():
     }, (40, 28, 1200, 660))
     estimate = column(adjusted, "Estimate (points)", True)
     intervals = [column(adjusted, label, True) for label in ("95% CI lower", "95% CI upper")]
-    visual(second, "b4b275f6aa594a7ea520", "clusteredBarChart", "Adjusted differences in exam score", {
+    visual(second, "b4b275f6aa594a7ea520", "clusteredBarChart",
+           "Adjusted differences in exam score | Contrasts use different units", {
         "Category": [column(adjusted, "Contrast")], "Y": [estimate], "Tooltips": intervals,
     }, (40, 28, 1200, 400), labels=True, sort=estimate)
     visual(second, "3151eb32341b48768532", "tableEx", "OLS estimates and 95% HC3 intervals", {
