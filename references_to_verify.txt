@@ -1,0 +1,21 @@
+Sources cited in paper_draft.tex, in citation order
+
+[VERIFY] lainguyn123, Student Performance Factors, Kaggle.
+https://www.kaggle.com/datasets/lainguyn123/student-performance-factors
+Check uploader credit and licence. The CSV does not document the sampling process or official exam scale.
+
+[VERIFY] M. Credé, S. G. Roch, and U. M. Kieszczynka, Class Attendance in College, Review of Educational Research (2010).
+https://journals.sagepub.com/doi/10.3102/0034654310362998
+Check title, author spelling, and the scope of the college attendance findings.
+
+[VERIFY] X. Fan and M. Chen, Parental Involvement and Students’ Academic Achievement: A Meta-Analysis, Educational Psychology Review (2001).
+https://link.springer.com/article/10.1023/A:1009048817385
+Check bibliographic details and the discussion of differences in outcome and involvement measures.
+
+[VERIFY] G. C. Winston and D. J. Zimmerman, Peer Effects in Higher Education, NBER Working Paper 9501 (2003).
+https://www.nber.org/system/files/working_papers/w9501/w9501.pdf
+Check the working-paper version and its description of institutional data and roommate exposure.
+
+[VERIFY] J. G. MacKinnon and H. White, Some Heteroskedasticity-Consistent Covariance Matrix Estimators with Improved Finite Sample Properties, Journal of Econometrics (1985).
+https://www.sciencedirect.com/science/article/pii/0304407685901587
+Check the HC3 reference, DOI, volume, issue and pages.

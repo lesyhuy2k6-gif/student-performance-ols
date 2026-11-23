@@ -2,16 +2,79 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 \graphicspath{{figures/}}
 \title{Beyond Grades: Exploring Factors Associated with Student Academic Performance}
 \author{Author name}
 \begin{document}
 \maketitle
-% Working draft of Methods and Results. Complete the other sections before submission.
+\begin{abstract}
+Exam scores reflect multiple aspects of students' learning environments, and associations
+observed for individual factors may change when related predictors are considered together.
+This study examines study habits, family background, and social and school characteristics
+in the Student Performance Factors dataset using nested ordinary least squares regression.
+In the analysis of 6,607 records, study habits accounted for the largest drop in in-sample
+$R^2$ when omitted from the full model. Attendance higher by 10 percentage points was
+associated with a 1.99-point higher exam score after adjustment for the other predictors
+(95\% HC3 confidence interval 1.95--2.03). Parental involvement and peer influence also
+had positive conditional associations. Large positive residuals, variation in held-out
+fit across folds, and unverified data provenance limit the interpretation of the findings.
+The analysis illustrates how block comparisons, coefficient intervals and visual diagnostics
+can answer complementary questions about the same regression model.
+\end{abstract}
 
-\section{Methods}
+\begin{IEEEkeywords}
+academic performance, ordinary least squares, nested regression, data visualisation,
+residual diagnostics
+\end{IEEEkeywords}
+
+\section{Introduction, Related Work and Research Question}
+\subsection{Introduction}
+Exam scores capture one aspect of academic performance. Their association with attendance
+may coexist with differences in earlier achievement, family support, or access to resources.
+A plot describes the observed pattern, while adjusted regression estimates an association
+among records with the same values of the other included predictors.
+
+This study uses the Student Performance Factors dataset distributed on Kaggle~\cite{dataset}.
+It examines two levels of evidence. At the predictor level, coefficients describe conditional
+score differences in interpretable units. At the block level, a comparison of nested models
+shows how much the measured fit changes as categories of predictors enter the model. The
+visual analysis links these estimates to the observed data and assesses where the fitted
+model makes large errors. This combination is especially useful when a summary of average
+fit can obscure an unusual part of the score distribution.
+
+\subsection{Related work}
+Attendance has been studied as a correlate of academic performance. In a meta-analysis of
+college studies, Cred\'e et al.~\cite{attendance} reported positive relationships between
+class attendance and both course grades and grade point average. Their setting and outcome
+definitions differ from the exam score in the present file. The result motivates inspecting
+attendance here, with the scope of interpretation limited to the available records.
+
+Fan and Chen~\cite{parents} found that the association between parental involvement and
+achievement varied with how involvement and academic achievement were measured. Their
+distinction is relevant to this study because the parental-involvement field is a
+single ordered category. A positive coefficient for that category provides evidence about
+its recorded levels and cannot distinguish between particular forms of family support.
+
+Winston and Zimmerman~\cite{peers} examined college roommate characteristics and academic
+outcomes using institutional records and a quasi-experimental design. Their work illustrates
+the importance of specifying how peer exposure is measured. Here, peer influence is a single
+ordinal field and the CSV has no peer-network or assignment information. The analysis therefore
+uses this field as an indicator of recorded social context.
+
+\subsection{Research question}
+\textit{How are factors related to students' study habits, family background, and social
+environment associated with their academic performance?}
+Academic performance is operationalised as the recorded exam score. The measured social
+environment is represented alongside school characteristics because these predictors
+describe the setting in which students study. We ask how the blocks contribute to fit
+conditional on the measured controls and what the selected coefficients imply on the
+original score scale.
+
+\section{Methodology}
 \subsection{Data and variables}
-We used the Student Performance Factors dataset distributed through Kaggle~\cite{dataset}.
+Figure~\ref{fig:workflow} summarises the analysis from the source CSV to model checks.
 The outcome was the recorded exam score in points. The file contained 6,607 records and 20 variables.
 We found zero exact duplicates and zero missing outcome values.
 We retained the recorded score of 101 because the official scale remains unverified.
@@ -28,6 +91,33 @@ between adjacent levels. Missing values in teacher quality, parental education a
 were assigned the rounded median code for that variable. We included a missingness indicator for
 each of these predictors and refitted the model on complete cases as a sensitivity check.
 
+Previous scores represent recorded prior achievement. Some fields, including access
+to learning resources, could belong to another domain. We held block membership
+fixed throughout the analysis.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm,
+  stage/.style={draw=black!55, rounded corners=2pt, fill=black!4,
+    align=center, font=\small, text width=30mm, minimum height=18mm, inner sep=2mm},
+  flow/.style={-{Latex[length=2mm]}, thick}]
+\node[stage] (data) {\textbf{Data}\\Kaggle CSV\\Recorded exam score};
+\node[stage,right=of data] (clean) {\textbf{Cleaning and coding}\\Audit rows and scores\\Encode predictors};
+\node[stage,right=of clean,text width=45mm] (models) {\textbf{Four nested OLS models}\\Controls $\rightarrow$ + study habits\\
+  $\rightarrow$ + family $\rightarrow$ + social/school};
+\node[stage,right=of models] (checks) {\textbf{Checks}\\Residuals and refits\\Cross-validation};
+\draw[flow] (data) -- (clean);
+\draw[flow] (clean) -- (models);
+\draw[flow] (models) -- (checks);
+\end{tikzpicture}
+\caption{The primary workflow retained 6,607 records and used the same sample for all
+four nested OLS models. The cleaning stage audited duplicates and outcome values, encoded
+predictors, and filled missing ordinal codes with a missingness indicator. The diagram
+summarises procedures and contains no estimates, confidence intervals or test results.}
+\label{fig:workflow}
+\end{figure*}
+
 \subsection{Model comparison and diagnostics}
 OLS minimises the sum of squared residuals. Coefficients describe differences in expected exam score
 conditional on the other model terms. We compared sequential increases in $R^2$ and measured the
@@ -35,10 +125,36 @@ decrease in $R^2$ when each block was omitted from the full model on the same sa
 We used HC3 heteroskedasticity-consistent standard errors for 95\% confidence intervals~\cite{hc3}.
 For interpretation, we expressed the attendance estimate per 10 percentage points.
 
+For record $i$, write $y_i$ for the exam score and $x_{ij}$ for the coded value of
+predictor term $j$. Each fit minimises
+\[
+  \sum_i \left(y_i - \beta_0 -
+       \sum_{j\in\mathcal{J}} x_{ij}\beta_j \right)^2 ,
+\]
+where $\mathcal{J}$ contains the terms admitted at the given step. The same outcome
+and intercept are used at each step. The full fit contains all control and block terms,
+including the missingness indicators assigned to their corresponding domains.
+
 We inspected residual-versus-fitted and Q--Q plots, variance inflation factors (VIF), the
 Breusch--Pagan test and Cook's distance. An exploratory stress test omitted the 67 largest absolute
-residuals (approximately 1\% of records). Five-fold cross-validation used shuffled folds with seed 42
+residuals (approximately 1\% of records). Five-fold cross-validation used shuffled folds
 and estimated the imputation values within each training fold.
+
+Sequential change in $R^2$ measures the increase in explained variation relative to the
+immediately preceding model. The drop-one-block comparison instead subtracts the
+reduced model's $R^2$ from the full model's $R^2$. This comparison conditions each block
+on all the others and is independent of the order used for the sequential comparison.
+Neither statistic adjusts for the number of available predictor terms. The notebook
+also computes a joint HC3 $F$ test for the coefficients added at each step. The tables
+in this paper focus on descriptive differences in fit.
+
+Residuals are observed scores minus fitted scores. The residual-versus-fitted plot
+reveals large deviations and possible patterns across the range of fitted scores.
+The normal Q--Q plot makes departures in the tails visible. The stress test is defined
+using errors from the full-sample fit, which makes it useful for checking the
+sensitivity of coefficients to unusually large errors. Its fit statistics describe a
+selected subset. Held-out $R^2$ from cross-validation was used separately to examine
+whether predictive fit was similar across data partitions.
 
 \section{Results}
 \subsection{Adjusted associations}
@@ -50,21 +166,40 @@ An additional hour studied was associated with 0.295 points (95\% CI 0.286--0.30
 A one-level increase in parental involvement was associated with 1.00 points (95\% CI 0.92--1.07),
 and a one-level increase in peer influence with 0.51 points (95\% CI 0.45--0.58).
 Figure~\ref{fig:contrasts} shows these four conditional contrasts.
+Figure~\ref{fig:standardised} places the full set of substantive predictors from the
+three research blocks on a common scale. It shows that the fitted association for sleep
+hours is much closer to zero than those for attendance and study hours. The interval for
+sleep hours crosses zero on that scale.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\columnwidth]{defence_1_attendance.pdf}
-\caption{Observed attendance and exam scores for 6,607 records. Larger points represent more
-records with the same attendance and score.}
+\includegraphics[width=.92\textwidth]{defence_1_attendance.pdf}
+\caption{Higher attendance generally coincides with higher exam scores, with some scores
+well above the main cluster. The plot includes 6,607 records. Larger points represent
+more records with the same attendance and score. This descriptive display has no confidence
+intervals or hypothesis tests.}
 \label{fig:attendance}
-\end{figure}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.92\textwidth]{defence_2_adjusted_associations.pdf}
+\caption{Attendance, study time, parental involvement and peer influence have positive
+conditional associations in the full OLS model ($n=6{,}607$). Contrasts use different units.
+Horizontal intervals are pointwise 95\% HC3 confidence intervals. No separate hypothesis
+tests are displayed.}
+\label{fig:contrasts}
+\end{figure*}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{defence_2_adjusted_associations.pdf}
-\caption{Selected adjusted score differences in the full OLS model.
-Contrasts use different units. Horizontal intervals are 95\% HC3 confidence intervals.}
-\label{fig:contrasts}
+\includegraphics[width=\columnwidth]{fig4_forest.pdf}
+\caption{Attendance and study hours have the largest positive standardised
+coefficients among the displayed predictors in the full model ($n=6{,}607$).
+The outcome and regressors are standardised. Controls and missingness indicators
+remain in the model and are omitted from the display. Horizontal intervals are
+pointwise 95\% HC3 confidence intervals. No separate tests are displayed.}
+\label{fig:standardised}
 \end{figure}
 
 \subsection{Contribution of each block}
@@ -74,7 +209,10 @@ drop in fit (Table~\ref{tab:blocks}).
 
 \begin{table}[t]
 \centering
-\caption{Block contributions to in-sample fit, $n=6{,}607$}
+\caption{Omitting study habits produces the largest decrease in in-sample $R^2$.
+Both columns use the same 6,607 records. Sequential gain compares successive nested
+models, and loss if omitted compares the full model with a model excluding the block.
+Entries are descriptive changes in $R^2$ without confidence intervals or tests.}
 \label{tab:blocks}
 \begin{tabular}{lrr}
 \toprule
@@ -97,17 +235,146 @@ was 0.01025 points for a 10-percentage-point increase in attendance.
 The higher $R^2$ describes the sample selected for small errors.
 The complete-case fit yielded $R^2=0.721$ ($n=6{,}378$). Restricting scores to 0--100 yielded
 $R^2=0.731$ ($n=6{,}606$). The mean five-fold validation $R^2$ was 0.738 (sample SD 0.114).
+The highest held-out $R^2$ occurred in fold 3 and the lowest in fold 5
+(Fig.~\ref{fig:cv}).
+Figure~\ref{fig:diagnostics} shows where the upper residual tail separates from the
+central distribution.
 
-\paragraph{Interpretation limits}
-The estimates describe conditional associations within this dataset. The unverified sampling
-process and official score range limit generalisation. The CSV lacks school identifiers for
-assessing possible clustering.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_diagnostics.pdf}
+\caption{The full-sample fit has a pronounced positive residual tail ($n=6{,}607$).
+Panel (a) plots residuals against fitted exam scores and marks zero error with a dashed line.
+Panel (b) compares sample residual quantiles with theoretical normal quantiles.
+The reference lines are diagnostic guides. The panels display no confidence intervals
+or formal hypothesis tests.}
+\label{fig:diagnostics}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+% Coordinates reproduced directly from tables/table10_cross_validation.csv.
+\begin{tikzpicture}[x=1.22cm,y=7cm,font=\footnotesize]
+\draw[->] (.65,.49) -- (5.45,.49) node[right] {Fold};
+\draw[->] (.65,.49) -- (.65,.95);
+\node[rotate=90] at (.00,.72) {Held-out $R^2$};
+\foreach \y in {0.5,0.6,0.7,0.8,0.9} {
+  \draw[black!22] (.65,\y) -- (5.30,\y);
+  \node[left] at (.65,\y) {\y};
+}
+\foreach \x in {1,2,3,4,5} \node[below] at (\x,.49) {\x};
+\foreach \x/\y in {1/0.7711662313484066,2/0.7471182279504563,
+  3/0.8973425296749483,4/0.6834535049621698,5/0.5894612192966964}
+  \fill[blue!60!black] (\x,\y) circle[radius=2.2pt];
+\end{tikzpicture}
+\caption{Held-out fit varies across folds, with the highest $R^2$ in fold 3
+and the lowest in fold 5. All 6,607 records contribute one held-out prediction,
+with 1,321 or 1,322 records per test fold. Each point shows a separate test-set
+$R^2$. The plot displays no confidence intervals or formal tests.}
+\label{fig:cv}
+\end{figure}
+
+\section{Discussion and Limitations}
+\subsection{What the block comparison supports}
+Study habits had the largest association with exam scores at the block level by both
+fit measures. Family background and the social and school environment contributed
+additional information after adjustment for the other recorded predictors.
+
+The study, family, and social and school blocks contain 6, 4, and 6 substantive predictors,
+respectively, before adding missingness indicators. Blocks with different numbers of
+predictors have different opportunities to improve in-sample fit. Measurement resolution
+matters as well. Attendance and study hours are numeric, whereas a broad ordinal category
+such as peer influence captures fewer distinctions. The block comparison therefore
+depends on the choice of variables and on how they were measured and coded.
+
+Sequential $\Delta R^2$ depends on the order of entry. A block entered early can account
+for variation that an overlapping block might help explain if entered first. The drop-one
+comparison asks how much fit is lost after conditioning on the other blocks and yields the
+same ordering here. The losses need not add up to the full-model $R^2$ when predictors
+share information. At the predictor level, the point estimates in Fig.~\ref{fig:contrasts}
+refer to different increments. Ordering these estimates by their magnitude would mix
+measurement units with the strength of association.
+
+\subsection{Large errors and uncertain provenance}
+The right tail in Fig.~\ref{fig:diagnostics} shows a subset of records for which the model
+substantially underestimates the score. The model can describe the centre of the distribution
+reasonably well and still miss unusually high scores. The increase in $R^2$ from 0.727 to
+0.991 after omitting approximately 1\% of records suggests that those errors contribute a
+substantial part of the lack of fit. The refit is conditioned on the outcome through the
+residual-based selection rule. Its $R^2$ therefore applies to the selected subset.
+
+The unusually tight fit after trimming also raises a question about how the file was
+assembled. The pattern is compatible with scores that were partly simulated or assembled
+through a scoring rule, and the file may differ from a documented survey of students.
+Other explanations, including a mixture of scoring regimes, measurement artefacts, or
+unmeasured differences among high-scoring records, could also produce this pattern.
+Residual diagnostics cannot identify the data-generating process. The available file
+does not establish how students were recruited, how the exam was scored, or whether
+the records share an assessment setting. The findings therefore describe a dataset with
+unverified provenance. Generalisation would require comparison with documented records.
+
+\subsection{Stability of coefficients and variation in held-out fit}
+Held-out $R^2$ varied substantially across folds. Large errors can contribute
+disproportionately to the squared-error total in a held-out set, while changes in the
+spread of observed scores affect the denominator of $R^2$. The variation across folds
+is compatible with the large-error pattern, although this study did not establish which
+records drove the score in each fold. The mean held-out fit should be read together with
+its dispersion and describes internal validation within this file.
+
+The displayed contrasts were relatively stable in the sensitivity checks. Each retained
+its direction in the large-error refit, the complete-case model, and the score-range
+check. This consistency supports the descriptive interpretation of the selected estimates
+under the fitted specification. The sensitivity comparisons do not establish that every
+term was equally stable. The missingness indicators preserve the primary analysis sample
+and allow a difference associated with missingness. The complete-case comparison checks
+how sensitive the selected associations are to keeping these records. Neither approach
+identifies why entries were missing.
+
+\subsection{Measurement and generalisation}
+Coding ordinal variables as 0/1/2 assumes equal increments on the expected score scale.
+For example, the model assigns the same expected score difference to moving from low to
+medium parental involvement as to moving from medium to high, conditional on the other
+predictors. This assumption is imposed by the coding. A future analysis with separate
+categories could allow neighbouring contrasts to differ.
+
+The data lack school identifiers for assessing dependence within schools. HC3 intervals
+address heteroskedasticity under the fitted regression, while possible clustering and
+unmeasured confounding remain unresolved. Previous scores provide an observed baseline,
+but the programme, assessment setting and timing of the measurements are unverified.
+The primary fit retains the recorded score of 101 because the official scale is unknown.
+These limitations constrain interpretation to conditional associations in the available
+records. Interpreting the coefficients as the expected consequences of changing attendance,
+family support or peer exposure would require stronger evidence and an appropriate design.
+
+\section{Conclusion}
+In the Student Performance Factors dataset, study habits contributed most to in-sample
+fit among the specified predictor blocks. Attendance and study time had positive adjusted
+associations with exam scores. Parental involvement and peer influence also had positive
+conditional associations under the ordinal coding used here. The direction of the
+displayed estimates persisted across the sensitivity checks.
+
+The residual tail and fold-to-fold variation qualify the apparent fit of the model.
+The primary analysis retains the full dataset used for estimation, and the diagnostics
+show where it describes outcomes least well. Future work should verify the data provenance
+and exam scale, reassess the ordinal coding, and evaluate these conditional associations
+in independent data with a documented sampling and scoring process.
 
 \begin{thebibliography}{00}
 \bibitem{dataset} lainguyn123, \emph{Student Performance Factors}, Kaggle. [Online].
 Available: \url{https://www.kaggle.com/datasets/lainguyn123/student-performance-factors}
-\bibitem{hc3} J. G. MacKinnon and H. White, \emph{Some heteroskedasticity-consistent covariance
-matrix estimators with improved finite sample properties}, Journal of Econometrics, vol. 29,
+\bibitem{attendance} M. Cred\'e, S. G. Roch, and U. M. Kieszczynka,
+\textquotedblleft Class attendance in college: A meta-analytic review of the relationship of class
+attendance with grades and student characteristics,\textquotedblright{}
+\emph{Review of Educational Research}, 2010, doi: 10.3102/0034654310362998.
+\bibitem{parents} X. Fan and M. Chen, \textquotedblleft Parental involvement and students' academic
+achievement: A meta-analysis,\textquotedblright{} \emph{Educational Psychology Review}, 2001,
+doi: 10.1023/A:1009048817385.
+\bibitem{peers} G. C. Winston and D. J. Zimmerman,
+\textquotedblleft Peer effects in higher education,\textquotedblright{}
+National Bureau of Economic Research, Working Paper 9501, 2003. [Online].
+Available: \url{https://www.nber.org/system/files/working_papers/w9501/w9501.pdf}
+\bibitem{hc3} J. G. MacKinnon and H. White, \textquotedblleft Some heteroskedasticity-consistent covariance
+matrix estimators with improved finite sample properties,\textquotedblright{} \emph{Journal of Econometrics}, vol. 29,
 no. 3, pp. 305--325, 1985, doi: 10.1016/0304-4076(85)90158-7.
 \end{thebibliography}
 \end{document}
