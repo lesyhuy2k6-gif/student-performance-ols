@@ -1,0 +1,112 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\graphicspath{{figures/}}
+\title{Beyond Grades: Exploring Factors Associated with Student Academic Performance}
+\author{Author name}
+\begin{document}
+\maketitle
+% Working draft of Methods and Results. Complete the other sections before submission.
+
+\section{Methods}
+\subsection{Data and variables}
+We used the Student Performance Factors dataset distributed through Kaggle~\cite{dataset}.
+The outcome was the recorded exam score in points. The file contained 6,607 records and 20 variables.
+We found zero exact duplicates and zero missing outcome values.
+We retained the recorded score of 101 because the official scale remains unverified.
+A sensitivity refit restricted scores to the 0--100 range.
+
+We fitted four nested ordinary least squares (OLS) models.
+The baseline included previous scores, gender and learning-disability status.
+We then added three blocks. Study habits included hours studied, attendance, sleep, tutoring,
+motivation and physical activity. Family background included parental involvement, family income,
+parental education and access to resources. The social and school block included peer influence,
+extracurricular participation, school type, distance from home, internet access and teacher quality.
+Binary predictors used 0/1 coding. The 0/1/2 coding of ordinal predictors assumes equal changes
+between adjacent levels. Missing values in teacher quality, parental education and distance from home
+were assigned the rounded median code for that variable. We included a missingness indicator for
+each of these predictors and refitted the model on complete cases as a sensitivity check.
+
+\subsection{Model comparison and diagnostics}
+OLS minimises the sum of squared residuals. Coefficients describe differences in expected exam score
+conditional on the other model terms. We compared sequential increases in $R^2$ and measured the
+decrease in $R^2$ when each block was omitted from the full model on the same sample.
+We used HC3 heteroskedasticity-consistent standard errors for 95\% confidence intervals~\cite{hc3}.
+For interpretation, we expressed the attendance estimate per 10 percentage points.
+
+We inspected residual-versus-fitted and Q--Q plots, variance inflation factors (VIF), the
+Breusch--Pagan test and Cook's distance. An exploratory stress test omitted the 67 largest absolute
+residuals (approximately 1\% of records). Five-fold cross-validation used shuffled folds with seed 42
+and estimated the imputation values within each training fold.
+
+\section{Results}
+\subsection{Adjusted associations}
+The mean exam score was 67.24 points (SD 3.89, range 55--101).
+Figure~\ref{fig:attendance} shows the score distribution across observed attendance levels.
+In the full model, attendance higher by 10 percentage points was associated with an estimated
+1.99-point higher exam score (95\% CI 1.95--2.03).
+An additional hour studied was associated with 0.295 points (95\% CI 0.286--0.304).
+A one-level increase in parental involvement was associated with 1.00 points (95\% CI 0.92--1.07),
+and a one-level increase in peer influence with 0.51 points (95\% CI 0.45--0.58).
+Figure~\ref{fig:contrasts} shows these four conditional contrasts.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{defence_1_attendance.pdf}
+\caption{Observed attendance and exam scores for 6,607 records. Larger points represent more
+records with the same attendance and score.}
+\label{fig:attendance}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{defence_2_adjusted_associations.pdf}
+\caption{Selected adjusted score differences in the full OLS model.
+Horizontal intervals are 95\% HC3 confidence intervals.}
+\label{fig:contrasts}
+\end{figure}
+
+\subsection{Contribution of each block}
+The controls-only model had $R^2=0.038$, increasing to 0.612 after study habits, 0.696 after family
+background, and 0.727 after the social and school block. Omitting study habits produced the largest
+drop in fit (Table~\ref{tab:blocks}).
+
+\begin{table}[t]
+\centering
+\caption{Block contributions to in-sample fit, $n=6{,}607$}
+\label{tab:blocks}
+\begin{tabular}{lrr}
+\toprule
+Group & Sequential gain & Loss if omitted \\
+\midrule
+Study habits & 0.574 & 0.582 \\
+Family background & 0.084 & 0.083 \\
+Social and school & 0.032 & 0.032 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Residuals and sensitivity}
+The maximum VIF was 1.01. The residual distribution had a pronounced right tail
+(skewness 11.57). The six largest absolute residuals were positive and ranged from 28.37 to
+29.98 points. Their recorded exam scores ranged from 97 to 100.
+Omitting the 67 largest absolute residuals increased in-sample $R^2$ from 0.727 to 0.991 on
+the remaining 6,540 records. The four displayed contrasts changed by at most 0.011 points.
+The higher $R^2$ describes the sample selected for small errors.
+The complete-case fit yielded $R^2=0.721$ ($n=6{,}378$). Restricting scores to 0--100 yielded
+$R^2=0.731$ ($n=6{,}606$). The mean five-fold validation $R^2$ was 0.738 (sample SD 0.114).
+
+\paragraph{Interpretation limits}
+The estimates describe conditional associations within this dataset. The unverified sampling
+process and official score range limit generalisation. The CSV lacks school identifiers for
+assessing possible clustering.
+
+\begin{thebibliography}{00}
+\bibitem{dataset} lainguyn123, \emph{Student Performance Factors}, Kaggle. [Online].
+Available: \url{https://www.kaggle.com/datasets/lainguyn123/student-performance-factors}
+\bibitem{hc3} J. G. MacKinnon and H. White, \emph{Some heteroskedasticity-consistent covariance
+matrix estimators with improved finite sample properties}, Journal of Econometrics, vol. 29,
+no. 3, pp. 305--325, 1985, doi: 10.1016/0304-4076(85)90158-7.
+\end{thebibliography}
+\end{document}

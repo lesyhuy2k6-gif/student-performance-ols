@@ -1,0 +1,8 @@
+,count,mean,std,min,median,max
+Exam_Score,6607.0,67.24,3.89,55.0,67.0,101.0
+Hours_Studied,6607.0,19.98,5.99,1.0,20.0,44.0
+Attendance,6607.0,79.98,11.55,60.0,80.0,100.0
+Sleep_Hours,6607.0,7.03,1.47,4.0,7.0,10.0
+Previous_Scores,6607.0,75.07,14.4,50.0,75.0,100.0
+Tutoring_Sessions,6607.0,1.49,1.23,0.0,1.0,8.0
+Physical_Activity,6607.0,2.97,1.03,0.0,3.0,6.0
