@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "454cd3852db544aab042",
-  "displayName": "Attendance",
-  "displayOption": "FitToPage",
-  "width": 1280,
-  "height": 720
-}

@@ -25,21 +25,22 @@ py -3.14 -m venv .venv
 
 Run these commands from the repository root and choose **Kernel → Restart Kernel and Run All Cells**. The notebook was tested on Windows with Python 3.14.5. Figures are written to `figures/` (PDF and PNG) and tables to `tables/` (CSV). The cross-validation seed is 42.
 
-## Power BI
+## Figures and tables
 
-Open [Beyond Grades.pbip](powerbi/Beyond%20Grades.pbip) in Power BI Desktop. The three pages show attendance and exam scores, adjusted associations with a confidence-interval table, and the change in fit when each predictor block is omitted. Use **Home → Refresh** on first open if the local model cache is empty. The model embeds the defence tables, so the project folders can be moved together.
+The cell IDs below identify the code cells in `analysis.ipynb`. Each figure is exported as PDF and PNG.
 
-After rerunning the notebook, regenerate the Power BI project from the repository root with `.\.venv\Scripts\python.exe build_powerbi.py`, then reopen and refresh it in Power BI Desktop. The notebook also exports PNG and PDF versions of the defence figures under `figures/defence_*`.
-
-For manual Power BI imports, use **Get Data → Text/CSV** and set coefficient and interval columns to decimal numbers. Use the English (United States) locale if needed.
-
-| CSV in `tables/` | Use in Power BI |
+| Notebook section and cell ID | Files |
 | --- | --- |
-| `analysis_sample.csv` | Display score distributions and unadjusted relationships. |
-| `table3_block_contribution.csv` | Compare sequential and drop-one-block changes in R². |
-| `table4_full_model_raw_coefficients.csv` | Show adjusted associations in original units using `coef`, `ci_low` and `ci_high`. |
-| `table5_standardised_coefficients.csv` | Compare standardised coefficients and their intervals using `beta`, `lo` and `hi`. |
-| `defence_attendance.csv`, `defence_contrasts.csv`, `defence_blocks.csv` | Data used in the three report pages. |
+| 1. Load and audit · `6cd62419` | `tables/analysis_sample.csv`, `tables/sample_flow.csv` |
+| 4. Descriptives · `b640c04f` | `tables/table1_numeric_descriptives.csv`, `tables/table1_categorical_descriptives.csv` |
+| 4. Exploratory plots · `0693c10e` | `figures/fig2_eda.{pdf,png}` |
+| 5. Nested models · `1435a5dc` | `tables/table2_nested_models.csv` |
+| 5. Block contribution · `d1e33ba1` | `tables/table3_block_contribution.csv`, `figures/fig3_delta_r2.{pdf,png}` |
+| 6. Coefficients · `005846b4` | `tables/table4_full_model_raw_coefficients.csv`, `tables/table5_standardised_coefficients.csv`, `figures/fig4_forest.{pdf,png}` |
+| 7. Diagnostics · `ecae0196` | `tables/table6_vif.csv`, `figures/fig5_diagnostics.{pdf,png}` |
+| 7. Robust SE, sensitivity refits and cross-validation · `7ab0da12` | `tables/table7_robust_se.csv`, `tables/table8_sensitivity_complete_case.csv`, `tables/table9_sensitivity_score_range.csv`, `tables/sensitivity_fit_summary.csv`, `tables/table10_cross_validation.csv` |
+| 10. Residual follow-up · `residual-followup` | `tables/largest_residuals.csv`, `tables/residual_sensitivity.csv`, `tables/residual_summary.csv` |
+| 10. Slide charts · `slide-charts` | `tables/slide_attendance.csv`, `tables/slide_contrasts.csv`, `tables/slide_blocks.csv`, `figures/slide_1_attendance.{pdf,png}`, `figures/slide_2_adjusted_associations.{pdf,png}`, `figures/slide_3_block_comparison.{pdf,png}` |
 
 ## Paper draft and diagnostic follow-up
 
@@ -63,4 +64,4 @@ README.md
 ```
 
 ## Generative AI use
-ChatGPT assisted with reviewing and revising the notebook, adding residual diagnostics, preparing the Power BI project, and drafting Methods and Results. Review this disclosure before submission to reflect your actual use throughout the project.
+ChatGPT assisted with reviewing and revising the notebook, adding residual diagnostics, and drafting Methods and Results. Review this disclosure before submission to reflect your actual use throughout the project.

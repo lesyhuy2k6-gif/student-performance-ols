@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "b875676f736144fe8338",
-  "displayName": "Block contribution",
-  "displayOption": "FitToPage",
-  "width": 1280,
-  "height": 720
-}

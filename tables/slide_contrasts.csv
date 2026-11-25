@@ -1,0 +1,5 @@
+Order,Variable,Contrast,Units,coef,ci_low,ci_high,block
+1,Attendance,Attendance +10 percentage points,10,1.9880308130658748,1.9472394790287981,2.0288221471029515,Study habits
+2,Hours_Studied,Study time +1 hour,1,0.2947367334754173,0.2856379430296697,0.30383552392116486,Study habits
+3,Parental_Involvement,Parental involvement +1 level,1,0.9972487689243507,0.9198872206163684,1.074610317232333,Family background
+4,Peer_Influence,Peer influence +1 level,1,0.5129011594007344,0.4472059967296661,0.5785963220718028,Social & school environment
