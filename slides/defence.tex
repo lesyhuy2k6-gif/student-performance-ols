@@ -9,53 +9,95 @@
 \definecolor{oiSky}{HTML}{56B4E9}
 \definecolor{oiOrange}{HTML}{E69F00}
 \definecolor{oiGreen}{HTML}{009E73}
-\definecolor{oiInk}{HTML}{000000}
+\definecolor{oiInk}{HTML}{13253A}
+\definecolor{deckMuted}{HTML}{435972}
+\definecolor{deckRule}{HTML}{DBE5ED}
+\definecolor{deckTint}{HTML}{EDF5FA}
+\definecolor{coverNavy}{HTML}{11263B}
+\definecolor{coverPanel}{HTML}{1C354C}
+\definecolor{coverSoft}{HTML}{C7DCEB}
 \setbeamercolor{normal text}{fg=oiInk,bg=white}
-\setbeamercolor{frametitle}{fg=oiBlue,bg=white}
+\setbeamercolor{frametitle}{fg=oiInk,bg=white}
 \setbeamercolor{structure}{fg=oiBlue}
-\setbeamercolor{block title}{fg=oiInk,bg=oiSky!30}
-\setbeamercolor{block body}{fg=oiInk,bg=oiSky!8}
-\setbeamercolor{footline}{fg=oiInk,bg=white}
-\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamercolor{block title}{fg=oiBlue,bg=deckTint}
+\setbeamercolor{block body}{fg=oiInk,bg=deckTint}
+\setbeamercolor{footline}{fg=deckMuted,bg=white}
+\setbeamercolor{panel}{fg=oiInk,bg=deckTint}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
 \setbeamersize{text margin left=9mm,text margin right=9mm}
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=9mm,rightskip=9mm,sep=0pt]{frametitle}
+    \vspace*{2.6mm}
+    \noindent{\color{oiBlue}\rule{9mm}{1.1pt}}\par\vspace{.7mm}
+    \usebeamerfont{frametitle}\strut\insertframetitle\strut\par
+    \vspace{1.5mm}
+  \end{beamercolorbox}}
 \newcommand{\decksection}{Defence}
 \setbeamertemplate{footline}{%
   \leavevmode
   \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.4ex,leftskip=9mm,rightskip=9mm]{footline}%
-  \scriptsize \decksection\hfill\insertframenumber
+  \noindent{\color{deckRule}\rule{\dimexpr\paperwidth-18mm\relax}{.35pt}}\par
+  \scriptsize \textbf{Beyond Grades}\enspace\textbar\enspace\decksection\hfill\insertframenumber
   \end{beamercolorbox}}
-\newcommand{\source}[1]{\par\smallskip{\scriptsize\color{oiInk!70}#1\par}}
+\newcommand{\source}[1]{\par\smallskip{\scriptsize\color{deckMuted}#1\par}}
 \newcommand{\chart}[2]{\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}\par}
+\newcommand{\panel}[2]{%
+  \begin{beamercolorbox}[wd=\linewidth,sep=2mm]{panel}
+    {\small\bfseries\color{oiBlue}#1\par}\smallskip
+    {\small #2\par}
+  \end{beamercolorbox}}
 % Change to "show notes" for a separate presenter copy.
 \setbeameroption{hide notes}
 
 \begin{document}
 
-\begin{frame}
-\vfill
-{\large\color{oiBlue} Data Visualisation Research Defence\par}
-\medskip
-{\Huge\bfseries Beyond Grades\par}
-\smallskip
-{\Large Exploring Factors Associated with\\ Student Academic Performance\par}
-\medskip
-{\normalsize\textbf{Lê Sỹ Huy} \enspace\textbar\enspace Student ID 11247296\par}
-{\normalsize Artificial Intelligence 66B, National Economics University\par}
-{\normalsize Course instructor: Ngô Thái Hòa\par}
-\vfill
+{\setbeamercolor{background canvas}{bg=coverNavy}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+  \begin{scope}[shift={(current page.south west)}]
+  \fill[coverPanel] (103,0) rectangle (160,90);
+  \fill[oiSky] (9,74) rectangle (18,74.7);
+  \node[anchor=west,inner sep=0pt,text=coverSoft,font=\small\bfseries] at (9,79)
+    {Data Visualisation Research Defence};
+  \node[anchor=west,inner sep=0pt,text=white,font=\fontsize{32}{34}\selectfont\bfseries]
+    at (9,61) {Beyond Grades};
+  \node[anchor=west,inner sep=0pt,text=coverSoft,align=left,text width=85mm,font=\large]
+    at (9,46) {Exploring Factors Associated with\\Student Academic Performance};
+  \draw[coverSoft!40!coverNavy] (9,31) -- (92,31);
+  \node[anchor=west,inner sep=0pt,text=white,font=\normalsize\bfseries] at (9,24)
+    {Le Sy Huy};
+  \node[anchor=west,inner sep=0pt,text=coverSoft,font=\small] at (9,18)
+    {Student ID 11247296 \enspace\textbar\enspace Artificial Intelligence 66B};
+  \node[anchor=west,inner sep=0pt,text=coverSoft,font=\small] at (9,13)
+    {National Economics University};
+  \node[anchor=west,inner sep=0pt,text=coverSoft,font=\small] at (9,8)
+    {Course instructor: Ngô Thái Hòa};
+  \foreach \y/\factor/\accent in {
+    67/Study habits/oiSky,55/Family background/oiOrange,43/Social \& school/oiGreen}{
+    \fill[\accent] (111,\y) circle[radius=1mm];
+    \node[anchor=west,inner sep=0pt,text=white,font=\small] at (115,\y) {\factor};
+    \draw[\accent,semithick] (146,\y)--(150,\y)--(150,34);
+  }
+  \draw[coverSoft,semithick] (150,34)--(135,34)--(135,28.5);
+  \node[draw=coverSoft!55!coverPanel,fill=coverNavy,rounded corners=1.4mm,
+    minimum width=37mm,minimum height=9mm,text=white,font=\small\bfseries] at (135,24)
+    {Exam score};
+  \end{scope}
+\end{tikzpicture}
 \note{[0:20] Today I will present an analysis of what goes along with higher exam scores in the Student Performance Factors dataset. I will show how I moved from the observed data to an adjusted model and what the diagnostics tell us about the strength of the evidence.}
-\end{frame}
+\end{frame}}
 
 \begin{frame}{Exam scores may reflect several parts of student life}
-\large
-The Student Performance Factors dataset on Kaggle records student exam results as \texttt{Exam\_Score}.
-It also contains measures of study routines, family circumstances, and the learning environment.
-
-\medskip
-\begin{block}{Purpose}
-Compare how these three groups of factors are associated with exam scores.
-\end{block}
+\begin{columns}[T,onlytextwidth]
+\column{.42\textwidth}
+{\color{oiBlue}\small\textbf{OUTCOME}\par}\smallskip
+{\LARGE\bfseries Exam score\par}\smallskip
+{\small The Kaggle file records students' final exam results as \texttt{Exam\_Score}.\par}
+\column{.53\textwidth}
+\panel{Purpose}{Compare how study routines, family circumstances, and the learning environment are associated with exam scores.}
+\end{columns}
 \note{[0:35] An exam score tells us how a student did on an assessment, while the accompanying columns describe several parts of the student's situation. Attendance and study time describe what students do, while family support and peer context describe some of the conditions around them. The purpose is to compare how those domains relate to scores within this dataset.}
 \end{frame}
 
@@ -66,19 +108,16 @@ How are factors related to students' \textbf{study habits}, \textbf{family backg
 \bigskip
 \begin{columns}[T,onlytextwidth]
 \column{.47\textwidth}
-\begin{block}{Across groups}
-Which block adds the most to model fit?
-\end{block}
+\panel{Across groups}{Which block adds the most to model fit?}
 \column{.47\textwidth}
-\begin{block}{Within groups}
-What does each selected factor tell us after adjustment?
-\end{block}
+\panel{Within groups}{What does each selected factor tell us after adjustment?}
 \end{columns}
 \note{[0:30] I use exam score as the measure of academic performance, and the model represents the social environment alongside school characteristics. I answer the question at two levels: I compare groups of variables and then interpret selected variables in units that are meaningful to the audience.}
 \end{frame}
 
 \begin{frame}{Every source column has a role in the analysis}
-\textbf{6,607 records} \hfill \texttt{Exam\_Score} + all source predictors
+\noindent{\Large\bfseries\color{oiBlue}6,607 records}\hfill
+{\small\color{deckMuted}\texttt{Exam\_Score} + all source predictors}
 \medskip
 
 \small
@@ -161,20 +200,16 @@ Illustration only: three hypothetical students with scores of 62, 62 and 65.
 \end{frame}
 
 \begin{frame}{Controls set a baseline for comparing the blocks}
-\begin{block}{Nested sequence}
-Controls $\rightarrow$ + study habits $\rightarrow$ + family $\rightarrow$ + social and school
-\end{block}
-\medskip
-\textbf{Baseline controls}\\
-Previous scores, gender, and learning-disability status
-\medskip
-
-\textbf{Sequential $\Delta R^2$}\\
-New model fit minus preceding model fit. The order matters.
-\medskip
-
-\textbf{Drop-one comparison}\\
-Full model fit minus fit without the block. The other blocks stay in.
+\panel{Nested sequence}{Controls $\rightarrow$ + study habits $\rightarrow$ + family $\rightarrow$ + social and school}
+\smallskip
+\source{Baseline controls: previous scores, gender, and learning-disability status.}
+\bigskip
+\begin{columns}[T,onlytextwidth]
+\column{.475\textwidth}
+\panel{Sequential $\Delta R^2$}{Compare each model with the preceding model. The order of entry matters.}
+\column{.475\textwidth}
+\panel{Drop-one comparison}{Compare the full model with a model that omits one block and retains the other blocks.}
+\end{columns}
 \note{[0:55] The controls provide a baseline, including a measure of earlier achievement, before I add the domains in the research question. A sequential gain reports what the next block adds after the blocks already entered, so the order and the number of predictors matter. I also remove one block at a time from the full model to compare blocks after accounting for all the others.}
 \end{frame}
 
@@ -191,21 +226,16 @@ Full model fit minus fit without the block. The other blocks stay in.
 \end{frame}
 
 \begin{frame}{Selected estimates are stable, but predictive fit varies}
-\begin{tabular}{@{}p{.24\linewidth}p{.71\linewidth}@{}}
-\toprule
-\textbf{Check} & \textbf{What we found} \\
-\midrule
-Residuals & A pronounced positive tail. The largest residual is about 30 points. \\
-\addlinespace
-Sensitivity & Selected contrasts retain their signs across all refits. \\
-\addlinespace
-Cross-validation & Held-out $R^2$ ranges from 0.589 to 0.897 across folds. \\
-\bottomrule
-\end{tabular}
-\medskip
-\begin{block}{In-sample fit}
-Full model $R^2 = 0.727$.
-\end{block}
+\begin{columns}[T,onlytextwidth]
+\column{.30\textwidth}
+\panel{Residuals}{{\Large\bfseries About 30 points\par}\smallskip Largest positive residual}
+\column{.32\textwidth}
+\panel{Sensitivity}{{\Large\bfseries Same direction\par}\smallskip Across sensitivity refits}
+\column{.32\textwidth}
+\panel{Cross-validation}{{\Large\bfseries 0.589--0.897\par}\smallskip Held-out $R^2$ across folds}
+\end{columns}
+\bigskip
+{\large\bfseries Full-model $R^2$ is 0.727 in sample.\par}
 \source{Sources: residual, sensitivity and fold-level cross-validation tables.}
 \note{[1:15] The selected adjusted associations keep the same direction across complete-case, score-range, and large-residual refits, which helps show how sensitive their signs are to these checks. The residual distribution still has a long positive tail, so the model underestimates some scores by a substantial amount. Held-out fit also varies considerably across folds, which is why I report the range together with the full-sample R-squared.}
 \end{frame}
@@ -222,13 +252,16 @@ Full model $R^2 = 0.727$.
 \end{frame}
 
 \begin{frame}{Study habits stand out in this dataset}
-\large
-\begin{itemize}
-\setlength{\itemsep}{.8em}
-\item Study habits contribute most to model fit. Family and social or school factors also contribute.
-\item Attendance, study time, parental involvement and peer influence have positive adjusted associations.
-\item These patterns identify questions to test in documented student records.
-\end{itemize}
+\noindent{\LARGE\bfseries Study habits contribute most to model fit.\par}
+\smallskip
+Family and social or school factors also contribute.
+\bigskip
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+\panel{Adjusted associations}{Attendance, study time, parental involvement and peer influence have positive associations with exam scores.}
+\column{.41\textwidth}
+\panel{Implication}{These patterns identify questions to test in documented student records.}
+\end{columns}
 \note{[0:45] To answer the research question directly, the study-habits block shows the largest contribution to fit, and we also observe positive adjusted associations for representative family and social variables. Attendance, study time, family involvement, and peer context are therefore sensible topics for further investigation. Decisions about changing student support or attendance policy would need a design capable of estimating intervention effects.}
 \end{frame}
 
