@@ -14,7 +14,12 @@ Kaggle, "Student Performance Factors" (lainguyn123):
 https://www.kaggle.com/datasets/lainguyn123/student-performance-factors
 The notebook reads `data/StudentPerformanceFactors.csv`. Kaggle metadata lists CC0 and defines `Exam_Score` as the final exam score. It documents study hours per week, attendance as a percentage, sleep hours per night, tutoring sessions per month, and physical activity hours per week. Sampling, collection or generation procedures, and the official score range remain unverified.
 
-A fresh download of Kaggle version 9 matched the bundled CSV, SHA-256 `E8DF8C4148EF83FB295CA1C092F2C6EE15272C0A8E3018B769A788AB50E96E97`. See the [supporting Kaggle metadata](https://www.kaggle.com/api/v1/datasets/view/lainguyn123/student-performance-factors).
+A fresh download of Kaggle version 9 matched the bundled CSV after normalizing CRLF line endings to LF. SHA-256 hashes the exact bytes, so the two line-ending forms have different hashes:
+
+- LF: `355c3cc1c45c0f9fa1c0cf4d3d6ace13297df96dbbf1155e1b1d329bf1d38afb`
+- CRLF (downloaded CSV): `e8df8c4148ef83fb295ca1c092f2c6ee15272c0a8e3018b769a788ab50e96e97`
+
+To verify a copy independently of its line endings, replace CRLF with LF before computing SHA-256 and compare with the LF hash. See the [supporting Kaggle metadata](https://www.kaggle.com/api/v1/datasets/view/lainguyn123/student-performance-factors).
 
 ## Method
 Multiple linear regression (OLS), fitted block-wise (hierarchical regression): controls -> + study habits -> + family background -> + social & school environment.
@@ -93,4 +98,4 @@ README.md
 The paper bibliography includes the dataset, [attendance meta-analysis](https://journals.sagepub.com/doi/full/10.3102/0034654310362998), [parental involvement meta-analysis](https://link.springer.com/article/10.1023/A:1009048817385), [peer-effects working paper](https://www.nber.org/papers/w9501), and [HC3 covariance reference](https://www.sciencedirect.com/science/article/pii/0304407685901587). The attendance citation uses the author spelling in the [publisher erratum](https://journals.sagepub.com/doi/10.3102/0034654311429546).
 
 ## Generative AI use
-ChatGPT assisted with code review, visual design, drafting and revision. The analysis notebook and exports document the reported results.
+ChatGPT and Claude provided occasional support with code review, visual design, and editing.
