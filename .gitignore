@@ -1,0 +1,37 @@
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+/.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+/analysis.executed.ipynb
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.tmp
+.env
+.env.*
+!.env.example
+/credentials.json
+/secrets.json
+
+# Local submission copies and rehearsal or review materials
+/FINAL_SUBMISSION/
+/LOCAL_ARCHIVE/
+/PROJECT_AUDIT.md
+/FINAL_REVIEW.md
+/FINAL_QA_REPORT.md
+/EXAMINER_REVIEW.md
+/CHANGELOG.md
+/STUDENT_DEFENCE_GUIDE.md
+/SPEAKER_NOTES.md
+/ORAL_DEFENCE_QA.md
+/references_to_verify.txt
+/*.zip
+
+# Notebook-generated previews. The publication PDFs are tracked.
+/figures/*.png

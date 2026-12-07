@@ -1,6 +1,8 @@
 # Beyond Grades: Exploring Factors Associated with Student Academic Performance
 
-Data Visualisation final individual project (Research Through Data Visualisation), National Economics University.
+Data Visualisation final individual project, National Economics University. The study uses multiple linear regression to describe how student factors are associated with final exam scores after adjustment.
+
+[Research paper (PDF)](https://github.com/lesyhuy2k6-gif/student-performance-ols/blob/main/paper_draft.pdf) · [Defence slides (PDF)](https://github.com/lesyhuy2k6-gif/student-performance-ols/blob/main/slides/defence.pdf)
 
 ## Research question
 How are factors related to students’ study habits, family background, and social environment associated with their academic performance?
@@ -12,9 +14,17 @@ Kaggle, "Student Performance Factors" (lainguyn123):
 https://www.kaggle.com/datasets/lainguyn123/student-performance-factors
 The notebook reads `data/StudentPerformanceFactors.csv`. Kaggle metadata lists CC0 and defines `Exam_Score` as the final exam score. It documents study hours per week, attendance as a percentage, sleep hours per night, tutoring sessions per month, and physical activity hours per week. Sampling, collection or generation procedures, and the official score range remain unverified.
 
+A fresh download of Kaggle version 9 matched the bundled CSV, SHA-256 `E8DF8C4148EF83FB295CA1C092F2C6EE15272C0A8E3018B769A788AB50E96E97`. See the [supporting Kaggle metadata](https://www.kaggle.com/api/v1/datasets/view/lainguyn123/student-performance-factors).
+
 ## Method
 Multiple linear regression (OLS), fitted block-wise (hierarchical regression): controls -> + study habits -> + family background -> + social & school environment.
 The notebook reports sequential and drop-one-block changes in R², raw and standardised coefficients with HC3 95% confidence intervals, diagnostic plots, VIF, Breusch–Pagan and Cook's distance. Sensitivity checks cover missing data and the candidate score range. Five-fold cross-validation is a supplementary fit check.
+
+## Findings and limits
+
+- On 6,607 records, the full model has in-sample R² of 0.727. Omitting study habits reduces R² by 58.2 percentage points, compared with 8.3 for family background and 3.2 for the social and school environment. [Block comparison](tables/slide_blocks.csv)
+- A 10-percentage-point difference in attendance is associated with a 1.99-point difference in score after adjustment (95% HC3 CI 1.95–2.03). [Adjusted contrasts](tables/slide_contrasts.csv)
+- A long positive residual tail and held-out R² between 0.589 and 0.897 limit confidence in generalisation. Residual trimming describes a selected subset, and ordinal scores impose equal adjacent steps. The design does not identify causal effects. [Residual summary](tables/residual_summary.csv) · [Validation folds](tables/table10_cross_validation.csv)
 
 ## How to reproduce
 ```powershell
@@ -34,11 +44,11 @@ tectonic paper_draft.tex
 tectonic --outdir slides slides/defence.tex
 ```
 
-Speaker notes are in the Beamer source. See the [student defence guide](STUDENT_DEFENCE_GUIDE.md) for the full and shortened delivery routes.
+The eLearning package supplies the two compiled documents separately from the reproducible source ZIP. The ZIP contains both LaTeX sources and their figure assets.
 
 ## Figures and tables
 
-The cell IDs below identify the code cells in `analysis.ipynb`. Each figure is exported as PDF and PNG.
+The cell IDs below identify the code cells in `analysis.ipynb`. Publication PDFs and result CSVs are tracked. The notebook also regenerates local PNG previews.
 
 | Notebook section and cell ID | Files |
 | --- | --- |
@@ -56,7 +66,7 @@ The cell IDs below identify the code cells in `analysis.ipynb`. Each figure is e
 
 The variable dictionary lists fitted predictor terms, including derived missingness indicators. It uses model names such as `Gender_Male` and `School_Public`. The outcome `Exam_Score` is documented separately.
 
-## Paper draft and diagnostic follow-up
+## Paper and diagnostic follow-up
 
 `paper_draft.tex` contains the IEEE conference paper and uses PDF exports in `figures/`. The notebook records the 20 largest absolute residuals in `tables/largest_residuals.csv` and compares a refit omitting the largest 1% with the primary model in `tables/residual_summary.csv` and `tables/residual_sensitivity.csv`.
 
@@ -71,11 +81,16 @@ The variable dictionary lists fitted predictor terms, including derived missingn
 ```
 data/            dataset (or download instructions)
 analysis.ipynb   analysis notebook
-figures/         figures used in the paper
-tables/          tables used in the paper
+figures/         publication figures and LaTeX assets
+tables/          result tables and variable dictionary
+paper_draft.tex  IEEE paper source
+paper_draft.pdf  compiled paper
+slides/          Beamer source and compiled slides
 requirements.txt
 README.md
 ```
+
+The paper bibliography includes the dataset, [attendance meta-analysis](https://journals.sagepub.com/doi/full/10.3102/0034654310362998), [parental involvement meta-analysis](https://link.springer.com/article/10.1023/A:1009048817385), [peer-effects working paper](https://www.nber.org/papers/w9501), and [HC3 covariance reference](https://www.sciencedirect.com/science/article/pii/0304407685901587). The attendance citation uses the author spelling in the [publisher erratum](https://journals.sagepub.com/doi/10.3102/0034654311429546).
 
 ## Generative AI use
 ChatGPT assisted with code review, visual design, drafting and revision. The analysis notebook and exports document the reported results.

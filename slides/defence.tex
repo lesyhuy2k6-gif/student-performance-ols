@@ -48,8 +48,6 @@
     {\small\bfseries\color{oiBlue}#1\par}\smallskip
     {\small #2\par}
   \end{beamercolorbox}}
-% Change to "show notes" for a separate presenter copy.
-\setbeameroption{hide notes}
 
 \begin{document}
 
@@ -86,7 +84,6 @@
     {Exam score};
   \end{scope}
 \end{tikzpicture}
-\note{[0:20] Today I will present an analysis of what goes along with higher exam scores in the Student Performance Factors dataset. I will show how I moved from the observed data to an adjusted model and what the diagnostics tell us about the strength of the evidence.}
 \end{frame}}
 
 \begin{frame}{Exam scores may reflect several parts of student life}
@@ -98,7 +95,6 @@
 \column{.53\textwidth}
 \panel{Purpose}{Compare how study routines, family circumstances, and the learning environment are associated with exam scores.}
 \end{columns}
-\note{[0:35] An exam score tells us how a student did on an assessment, while the accompanying columns describe several parts of the student's situation. Attendance and study time describe what students do, while family support and peer context describe some of the conditions around them. The purpose is to compare how those domains relate to scores within this dataset.}
 \end{frame}
 
 \begin{frame}{Which factors are associated with exam scores?}
@@ -112,7 +108,6 @@ How are factors related to students' \textbf{study habits}, \textbf{family backg
 \column{.47\textwidth}
 \panel{Within groups}{What does each selected factor tell us after adjustment?}
 \end{columns}
-\note{[0:30] I use exam score as the measure of academic performance, and the model represents the social environment alongside school characteristics. I answer the question at two levels: I compare groups of variables and then interpret selected variables in units that are meaningful to the audience.}
 \end{frame}
 
 \begin{frame}{Every source column has a role in the analysis}
@@ -135,7 +130,6 @@ Controls & Prior scores and learner characteristics \\
 
 The three blocks were defined for this study. Some variables span domains.
 \source{Sources: variable dictionary and sample flow.}
-\note{[1:00] The fixed set of CSV columns provides the outcome and all source predictors, and the variable dictionary records their coding and group assignments. I grouped tutoring and motivation with study habits because they represent engagement, and access to resources with family background because it can reflect household support. Internet access is in the learning environment as infrastructure, although it can also reflect household circumstances, so the block results depend on these choices.}
 \end{frame}
 
 \begin{frame}{OLS estimates how a numeric outcome varies with its predictors}
@@ -153,7 +147,6 @@ The three blocks were defined for this study. Some variables span domains.
 \chart{.63\textheight}{slide_1_attendance.pdf}
 \source{Observed scores by attendance. Larger points represent more records.}
 \end{columns}
-\note{[0:55] Ordinary least squares, or OLS, gives us a way to describe a numeric outcome using a set of observed predictors, which fits this question about differences in exam scores. Start with attendance alone: each point shows an observed attendance and exam-score pair, and its size tells you how often that pair occurs. A straight line through this cloud would summarise how the fitted score changes with attendance.}
 \end{frame}
 
 \begin{frame}{OLS picks the line with the smallest squared vertical gaps}
@@ -196,7 +189,6 @@ Illustration only: three hypothetical students with scores of 62, 62 and 65.
 \textbf{Filled dot} observed \quad
 \textbf{Open dot} fitted \quad
 \textcolor{oiOrange!66!oiInk}{\textbf{Orange gap}} residual
-\note{[1:05] At one study hour, the right-hand line fits 61.5 while the observed score is 62, so the vertical residual is positive 0.5 and its square is 0.25. The sum of these squared gaps is 6 for the flat candidate and 1.5 for the least-squares line, which minimises that sum across all straight lines fitted to these illustrative points. In the study, we add attendance and other predictors, so the study-hours coefficient describes a fitted score difference at fixed values of those included predictors.}
 \end{frame}
 
 \begin{frame}{Controls set a baseline for comparing the blocks}
@@ -210,19 +202,16 @@ Illustration only: three hypothetical students with scores of 62, 62 and 65.
 \column{.475\textwidth}
 \panel{Drop-one comparison}{Compare the full model with a model that omits one block and retains the other blocks.}
 \end{columns}
-\note{[0:55] The controls provide a baseline, including a measure of earlier achievement, before I add the domains in the research question. A sequential gain reports what the next block adds after the blocks already entered, so the order and the number of predictors matter. I also remove one block at a time from the full model to compare blocks after accounting for all the others.}
 \end{frame}
 
 \begin{frame}{Selected factors show positive adjusted associations}
 \chart{.72\textheight}{slide_2_adjusted_associations.pdf}
 \source{Intervals show uncertainty in each adjusted association (95\% HC3). Contrast units differ.}
-\note{[1:00] In the full model, a 10-percentage-point difference in attendance corresponds to a fitted difference of 1.99 exam-score points, holding the other predictors fixed. The interval from 1.95 to 2.03 describes sampling uncertainty under the model, and the other rows use different increments such as one study hour per week or one category level. Whereas a coefficient describes a specific contrast, R-squared describes the fraction of score variation accounted for by the model as a whole.}
 \end{frame}
 
 \begin{frame}{Omitting study habits reduces fit the most}
 \chart{.72\textheight}{slide_3_block_comparison.pdf}
 \source{Drop-one comparison on the same 6,607 records. Bars show the decrease in $R^2$ in percentage points.}
-\note{[0:55] The blue bar is the loss in fit when I omit the study-habits block and retain the other predictors. That loss is 58.2 percentage points, compared with 8.3 for family background and 3.2 for the social and school environment, under the stated grouping and model. The bars describe how much the fit relies on each set of variables in this dataset.}
 \end{frame}
 
 \begin{frame}{Selected estimates are stable, but predictive fit varies}
@@ -237,7 +226,6 @@ Illustration only: three hypothetical students with scores of 62, 62 and 65.
 \bigskip
 {\large\bfseries Full-model $R^2$ is 0.727 in sample.\par}
 \source{Sources: residual, sensitivity and fold-level cross-validation tables.}
-\note{[1:15] The selected adjusted associations keep the same direction across complete-case, score-range, and large-residual refits, which helps show how sensitive their signs are to these checks. The residual distribution still has a long positive tail, so the model underestimates some scores by a substantial amount. Held-out fit also varies considerably across folds, which is why I report the range together with the full-sample R-squared.}
 \end{frame}
 
 \begin{frame}{The evidence supports conditional associations}
@@ -248,7 +236,6 @@ Illustration only: three hypothetical students with scores of 62, 62 and 65.
 \item Ordinal coding assumes equal steps between adjacent categories.
 \item The analysis cannot establish causal effects.
 \end{itemize}
-\note{[0:45] The unusually large positive residuals and the much tighter fit after trimming raise questions about how the data were produced, but the residuals alone cannot establish their provenance. A one-level change in an ordinal predictor also assumes the same fitted difference between adjacent levels. These limits matter if someone wants to carry the findings over to real students or evaluate a policy.}
 \end{frame}
 
 \begin{frame}{Study habits stand out in this dataset}
@@ -262,7 +249,6 @@ Family and social or school factors also contribute.
 \column{.41\textwidth}
 \panel{Implication}{These patterns identify questions to test in documented student records.}
 \end{columns}
-\note{[0:45] To answer the research question directly, the study-habits block shows the largest contribution to fit, and we also observe positive adjusted associations for representative family and social variables. Attendance, study time, family involvement, and peer context are therefore sensible topics for further investigation. Decisions about changing student support or attendance policy would need a design capable of estimating intervention effects.}
 \end{frame}
 
 \appendix
@@ -274,7 +260,6 @@ Family and social or school factors also contribute.
 Residual skewness: 11.57 \hfill Maximum VIF: 1.01\par
 Breusch--Pagan $p=0.803$ \hfill Maximum Cook's $D$: 0.0466
 \source{Sources: residual summary, VIF table and model diagnostic plots.}
-\note{The left panel shows that some observed scores substantially exceed their fitted values, and the Q--Q plot locates the strongest departure in the upper tail. A maximum VIF near one suggests little collinearity, while the Breusch--Pagan test gave little evidence against its null in this fit. Cook's distance is a screening measure, and the residual-based refit was a separate sensitivity check.}
 \end{frame}
 
 \begin{frame}{Refits separate coefficient stability from changes in fit}
@@ -292,7 +277,6 @@ Largest 1\% of absolute residuals omitted & 6,540 & 0.991 \\
 \medskip
 \par The primary model retains the recorded score of 101.
 \source{Sources: sensitivity fit summary, residual summary and analysis sample.}
-\note{The complete-case refit checks sensitivity to the missing-data approach, and the score-range refit tests a candidate range while the official scale is unverified. The trimmed fit evaluates a subset selected using residuals from the primary model, so its higher R-squared describes that subset and does not establish better generalisation.}
 \end{frame}
 
 \begin{frame}{Held-out fit differs across the five folds}
@@ -311,7 +295,6 @@ Largest 1\% of absolute residuals omitted & 6,540 & 0.991 \\
 \medskip
 \par Mean $R^2 = 0.738$ \hfill Sample SD $= 0.114$
 \source{Source: fold-level cross-validation table. Summary calculated from the five fold scores.}
-\note{Each fold is evaluated on records held out from the fit, and the imputation values are estimated on the training portion. The spread across test sets matters for interpretation because the mean alone hides the difference between the best and worst folds.}
 \end{frame}
 
 \begin{frame}{Standardised coefficients put predictors on a common scale}
@@ -327,7 +310,6 @@ Largest 1\% of absolute residuals omitted & 6,540 & 0.991 \\
 \end{itemize}
 \source{Source: standardised coefficients table.}
 \end{columns}
-\note{One standardised coefficient expresses the fitted difference in outcome standard deviations for a one-standard-deviation change in a predictor, with other terms held fixed. The plot displays substantive predictors from the three blocks, and interpretation still depends on the ordinal coding and the prevalence of binary categories.}
 \end{frame}
 
 \end{document}
