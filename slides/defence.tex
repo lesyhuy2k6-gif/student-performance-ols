@@ -2,6 +2,7 @@
 \documentclass[aspectratio=169,11pt]{beamer}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{tikz}
 \graphicspath{{../figures/}{figures/}}
 
 \definecolor{oiBlue}{HTML}{0072B2}
@@ -39,7 +40,9 @@
 \smallskip
 {\Large Exploring Factors Associated with\\ Student Academic Performance\par}
 \medskip
-{\normalsize National Economics University\par}
+{\normalsize\textbf{Lê Sỹ Huy} \enspace\textbar\enspace Student ID 11247296\par}
+{\normalsize Artificial Intelligence 66B, National Economics University\par}
+{\normalsize Course instructor: Ngô Thái Hòa\par}
 \vfill
 \note{[0:20] Today I will present an analysis of what goes along with higher exam scores in the Student Performance Factors dataset. I will show how I moved from the observed data to an adjusted model and what the diagnostics tell us about the strength of the evidence.}
 \end{frame}
@@ -114,18 +117,47 @@ The three blocks were defined for this study. Some variables span domains.
 \note{[0:55] Ordinary least squares, or OLS, gives us a way to describe a numeric outcome using a set of observed predictors, which fits this question about differences in exam scores. Start with attendance alone: each point shows an observed attendance and exam-score pair, and its size tells you how often that pair occurs. A straight line through this cloud would summarise how the fitted score changes with attendance.}
 \end{frame}
 
-\begin{frame}{OLS extends a fitted line to several predictors}
-\begin{block}{How does it work?}
-Start with one predictor: $\widehat{\text{Score}} = a + b\,\text{Attendance}$.\\
-Add study hours and other predictors. Fit all coefficients by minimising squared residuals.
-\end{block}
+\begin{frame}{OLS picks the line with the smallest squared vertical gaps}
+\centering
+\small
+Illustration only: three hypothetical students with scores of 62, 62 and 65.
 \medskip
-\begin{tabular}{@{}p{.23\linewidth}p{.72\linewidth}@{}}
-\textbf{Coefficient} & Estimated score difference for a specified change, holding other predictors fixed \\
-\textbf{Confidence interval} & Uncertainty around the estimated coefficient \\
-\textbf{$R^2$} & Share of score variation accounted for by the fit \\
-\end{tabular}
-\note{[1:05] For any student, the residual is the observed exam score minus the fitted score, and OLS chooses the line that makes the sum of squared residuals smallest. Adding study hours and the other variables lets us read the attendance coefficient while holding those included variables fixed. The confidence interval describes uncertainty around an estimated association, while R-squared describes how well the model accounts for variation in scores overall.}
+
+\begin{tikzpicture}[x=1.35cm,y=.49cm,font=\footnotesize]
+% The vertical coordinate is score minus 60 in both panels.
+\foreach \shift/\heading/\colour in {0/{Mean-only line}/oiInk,5.05/{OLS line}/oiBlue}{
+  \begin{scope}[shift={(\shift,0)}]
+  \node[font=\small\bfseries,text=\colour] at (2,6.05) {\heading};
+  \draw[->,black!60] (.62,.75) -- (3.36,.75);
+  \draw[->,black!60] (.62,.75) -- (.62,5.65);
+  \foreach \y/\lab in {2/62,3/63,5/65}{
+    \draw[black!15] (.62,\y) -- (3.26,\y);
+    \node[left] at (.62,\y) {\lab};
+  }
+  \foreach \x in {1,2,3} \node[below] at (\x,.75) {\x};
+  \node[below] at (2,.18) {Study hours};
+  \end{scope}
+}
+\node[rotate=90] at (-.04,3.25) {Exam score};
+\draw[black!65,thick] (.65,3)--(3.24,3);
+\draw[oiBlue,thick] (5.70,.975)--(8.29,4.86);
+\foreach \x/\obs/\mean/\fit in {1/2/3/1.5,2/2/3/3,3/5/3/4.5}{
+  \draw[oiOrange,very thick] (\x,\obs)--(\x,\mean);
+  \draw[oiOrange,very thick] ({5.05+\x},\obs)--({5.05+\x},\fit);
+  \draw[black!65,fill=white] (\x,\mean) circle[radius=2pt];
+  \draw[oiBlue,fill=white] ({5.05+\x},\fit) circle[radius=2pt];
+  \fill[oiInk] (\x,\obs) circle[radius=2.5pt];
+  \fill[oiInk] ({5.05+\x},\obs) circle[radius=2.5pt];
+}
+\node at (2,-1.15) {$(-1)^2+(-1)^2+2^2=\mathbf{6}$};
+\node[text=oiBlue] at (7.05,-1.15) {$0.5^2+(-1)^2+0.5^2=\mathbf{1.5}$};
+\end{tikzpicture}
+
+\medskip
+\textbf{Filled dot} observed \quad
+\textbf{Open dot} fitted \quad
+\textcolor{oiOrange!66!oiInk}{\textbf{Orange gap}} residual
+\note{[1:05] At one study hour, the right-hand line fits 61.5 while the observed score is 62, so the vertical residual is positive 0.5 and its square is 0.25. The sum of these squared gaps is 6 for the flat candidate and 1.5 for the least-squares line, which minimises that sum across all straight lines fitted to these illustrative points. In the study, we add attendance and other predictors, so the study-hours coefficient describes a fitted score difference at fixed values of those included predictors.}
 \end{frame}
 
 \begin{frame}{Controls set a baseline for comparing the blocks}
@@ -146,16 +178,16 @@ Full model fit minus fit without the block. The other blocks stay in.
 \note{[0:55] The controls provide a baseline, including a measure of earlier achievement, before I add the domains in the research question. A sequential gain reports what the next block adds after the blocks already entered, so the order and the number of predictors matter. I also remove one block at a time from the full model to compare blocks after accounting for all the others.}
 \end{frame}
 
+\begin{frame}{Selected factors show positive adjusted associations}
+\chart{.72\textheight}{slide_2_adjusted_associations.pdf}
+\source{Intervals show uncertainty in each adjusted association (95\% HC3). Contrast units differ.}
+\note{[1:00] In the full model, a 10-percentage-point difference in attendance corresponds to a fitted difference of 1.99 exam-score points, holding the other predictors fixed. The interval from 1.95 to 2.03 describes sampling uncertainty under the model, and the other rows use different increments such as one study hour per week or one category level. Whereas a coefficient describes a specific contrast, R-squared describes the fraction of score variation accounted for by the model as a whole.}
+\end{frame}
+
 \begin{frame}{Omitting study habits reduces fit the most}
 \chart{.72\textheight}{slide_3_block_comparison.pdf}
 \source{Drop-one comparison on the same 6,607 records. Bars show the decrease in $R^2$ in percentage points.}
 \note{[0:55] The blue bar is the loss in fit when I omit the study-habits block and retain the other predictors. That loss is 58.2 percentage points, compared with 8.3 for family background and 3.2 for the social and school environment, under the stated grouping and model. The bars describe how much the fit relies on each set of variables in this dataset.}
-\end{frame}
-
-\begin{frame}{Selected factors show positive adjusted associations}
-\chart{.72\textheight}{slide_2_adjusted_associations.pdf}
-\source{Intervals are pointwise 95\% HC3 confidence intervals. The contrasts use different units.}
-\note{[1:00] Consider attendance: a 10-percentage-point difference corresponds to about 1.99 exam-score points, with a 95 percent HC3 interval from 1.95 to 2.03, holding the other included predictors fixed. The chart also shows the estimated differences for one additional study hour or one category step in parental involvement or peer influence. Because those increments use different units, use the labels to interpret each estimate and its interval.}
 \end{frame}
 
 \begin{frame}{Selected estimates are stable, but predictive fit varies}
@@ -204,11 +236,12 @@ Full model $R^2 = 0.727$.
 \renewcommand{\decksection}{Backup}
 
 \begin{frame}{Residuals show a long right tail and VIF is low}
-\chart{.64\textheight}{fig5_diagnostics.pdf}
+\chart{.59\textheight}{fig5_diagnostics.pdf}
 \small
-Residual skewness: 11.57 \hfill Maximum VIF: 1.01
+Residual skewness: 11.57 \hfill Maximum VIF: 1.01\par
+Breusch--Pagan $p=0.803$ \hfill Maximum Cook's $D$: 0.0466
 \source{Sources: residual summary, VIF table and model diagnostic plots.}
-\note{The left panel plots observed minus fitted scores, and the Q--Q plot on the right shows where the residual distribution departs from the normal reference. A maximum VIF near one suggests little collinearity among these predictor terms, while the right tail concerns errors in the outcome fit.}
+\note{The left panel shows that some observed scores substantially exceed their fitted values, and the Q--Q plot locates the strongest departure in the upper tail. A maximum VIF near one suggests little collinearity, while the Breusch--Pagan test gave little evidence against its null in this fit. Cook's distance is a screening measure, and the residual-based refit was a separate sensitivity check.}
 \end{frame}
 
 \begin{frame}{Refits separate coefficient stability from changes in fit}

@@ -1,12 +1,16 @@
 \documentclass[conference]{IEEEtran}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{url}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
 \graphicspath{{figures/}}
 \title{Beyond Grades: Exploring Factors Associated with Student Academic Performance}
-\author{Author name}
+\author{\IEEEauthorblockN{Lê Sỹ Huy}
+\IEEEauthorblockA{Artificial Intelligence 66B, National Economics University\\
+Student ID: 11247296\\
+Course instructor: Ngô Thái Hòa}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -29,8 +33,7 @@ academic performance, ordinary least squares, nested regression, data visualisat
 residual diagnostics
 \end{IEEEkeywords}
 
-\section{Introduction, Related Work and Research Question}
-\subsection{Introduction}
+\section{Introduction}
 Students' exam results are one measure of academic performance. The Student Performance
 Factors dataset distributed on Kaggle records this outcome as
 \texttt{Exam\_Score}~\cite{dataset}.
@@ -39,7 +42,12 @@ and school environment are associated with exam scores after accounting for base
 controls. We compare contributions to model fit across groups and report conditional
 score differences for selected predictors.
 
-\subsection{Related work}
+\textit{Research question: How are factors related to students' study habits, family
+background, and social environment associated with their academic performance?}
+The social environment is represented alongside school characteristics because both
+describe settings in which students study.
+
+\section{Related Work}
 Attendance has been studied as a correlate of academic performance. In a meta-analysis of
 college studies, Cred\'e et al.~\cite{attendance} reported positive relationships between
 class attendance and both course grades and grade point average. Their setting and outcome
@@ -58,24 +66,16 @@ the importance of specifying how peer exposure is measured. Here, peer influence
 ordinal field and the CSV has no peer-network or assignment information. The analysis therefore
 uses this field as an indicator of recorded social context.
 
-\subsection{Research question}
-\textit{How are factors related to students' study habits, family background, and social
-environment associated with their academic performance?}
-Academic performance is operationalised as the recorded exam score. The measured social
-environment is represented alongside school characteristics because these predictors
-describe the setting in which students study. We ask how the blocks contribute to fit
-conditional on the measured controls and what the selected coefficients imply on the
-original score scale.
-
 \section{Methodology}
 \subsection{Data and variables}
 Figure~\ref{fig:workflow} summarises the analysis from the source CSV to model checks.
-The outcome was the recorded exam score in points. The file contained 6,607 records and 20 variables.
-We found zero exact duplicates and zero missing outcome values.
-We retained the recorded score of 101 because the official scale remains unverified.
-A sensitivity refit restricted scores to the 0--100 range.
+The Kaggle record lists CC0 and defines the outcome as the final exam score~\cite{dataset}.
+It documents weekly study hours and percentage attendance, but no sampling or scoring
+protocol. The file had 6,607 records and 20 variables, with no exact duplicates or
+missing scores. We retained the score of 101 and tested a candidate 0--100 range separately.
 
-The CSV has a fixed set of columns, all used in the analysis as the outcome or predictors.
+The CSV has a fixed set of columns, all used in the analysis as outcome or predictors.
+The right-hand side excludes the final score. The timing of all predictor measurements cannot be verified.
 We fitted four nested ordinary least squares (OLS) models. After the baseline controls,
 the author-defined blocks group learner routines and engagement, household circumstances
 and support, and the social and school setting (Table~\ref{tab:variables}). Some measures
@@ -84,6 +84,8 @@ Binary predictors used 0/1 coding. The 0/1/2 coding of ordinal predictors assume
 between adjacent levels. Missing values in teacher quality, parental education and distance from home
 were assigned the rounded median code for that variable. We included a missingness indicator for
 each of these predictors and refitted the model on complete cases as a sensitivity check.
+Female and private school were the references for gender and school type. No was the
+reference for the yes/no fields.
 
 Tutoring and motivation were grouped with study engagement. Learning resources were
 grouped with family support and internet access with learning infrastructure. These
@@ -95,7 +97,7 @@ measures can also reflect provision or support from other domains.
 source predictors. Missingness indicators enter the block of their parent variable.}
 \label{tab:variables}
 \small
-\begin{tabular}{@{}p{.24\columnwidth}p{.70\columnwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.24\columnwidth}>{\raggedright\arraybackslash}p{.70\columnwidth}@{}}
 \toprule
 Block & Predictors by coding \\
 \midrule
@@ -120,11 +122,11 @@ B = binary (0/1).}
   stage/.style={draw=black!55, rounded corners=2pt, fill=black!4,
     align=center, font=\small, text width=30mm, minimum height=18mm, inner sep=2mm},
   flow/.style={-{Latex[length=2mm]}, thick}]
-\node[stage] (data) {\textbf{Data}\\Kaggle CSV\\Recorded exam score};
-\node[stage,right=of data] (clean) {\textbf{Cleaning and coding}\\Audit rows and scores\\Encode predictors};
-\node[stage,right=of clean,text width=45mm] (models) {\textbf{Four nested OLS models}\\Controls $\rightarrow$ + study habits\\
-  $\rightarrow$ + family $\rightarrow$ + social/school};
-\node[stage,right=of models] (checks) {\textbf{Checks}\\Residuals and refits\\Cross-validation};
+\node[stage,fill=blue!7] (data) {\textbf{Kaggle CSV}\\Exam score and\\student factors};
+\node[stage,right=of data] (clean) {\textbf{Analysis sample}\\Retain score of 101\\Encode and flag missing};
+\node[stage,right=of clean,text width=45mm,fill=blue!7] (models) {\textbf{Nested OLS}\\Controls $\rightarrow$ + study habits\\
+  $\rightarrow$ + family $\rightarrow$ + social/school\\[-1pt] \footnotesize HC3 intervals and block fit};
+\node[stage,right=of models] (checks) {\textbf{Evidence checks}\\Residuals and refits\\Held-out cross-validation};
 \draw[flow] (data) -- (clean);
 \draw[flow] (clean) -- (models);
 \draw[flow] (models) -- (checks);
@@ -174,13 +176,13 @@ sensitivity of coefficients to unusually large errors. Its fit statistics descri
 selected subset. Held-out $R^2$ from cross-validation was used separately to examine
 whether predictive fit was similar across data partitions.
 
-\section{Results}
+\section{Results and Visual Evidence}
 \subsection{Adjusted associations}
 The mean exam score was 67.24 points (SD 3.89, range 55--101).
 Figure~\ref{fig:attendance} shows the score distribution across observed attendance levels.
 In the full model, attendance higher by 10 percentage points was associated with an estimated
 1.99-point higher exam score (95\% CI 1.95--2.03).
-An additional hour studied was associated with 0.295 points (95\% CI 0.286--0.304).
+One additional hour studied per week was associated with 0.295 points (95\% CI 0.286--0.304).
 A one-level increase in parental involvement was associated with 1.00 points (95\% CI 0.92--1.07),
 and a one-level increase in peer influence with 0.51 points (95\% CI 0.45--0.58).
 Figure~\ref{fig:contrasts} shows these four conditional contrasts.
@@ -244,7 +246,10 @@ Social and school & 0.032 & 0.032 \\
 \end{table}
 
 \subsection{Residuals and sensitivity}
-The maximum VIF was 1.01. The residual distribution had a pronounced right tail
+The maximum VIF was 1.01, suggesting little collinearity among model terms.
+The Breusch--Pagan test did not detect heteroskedasticity ($p=0.803$), although it
+cannot rule out misspecification. Maximum Cook's distance was 0.0466, and
+50 records exceeded the screening threshold $4/n$. The residual distribution had a pronounced right tail
 (skewness 11.57). The six largest absolute residuals were positive and ranged from 28.37 to
 29.98 points. Their recorded exam scores ranged from 97 to 100.
 Omitting the 67 largest absolute residuals increased in-sample $R^2$ from 0.727 to 0.991 on
@@ -297,6 +302,8 @@ $R^2$. The plot displays no confidence intervals or formal tests.}
 Study habits had the largest association with exam scores at the block level by both
 fit measures. Family background and the social and school environment contributed
 additional information after adjustment for the other recorded predictors.
+The direction of the attendance and parental-involvement estimates is consistent with
+earlier studies~\cite{attendance,parents}, whose settings and measures differ from ours.
 
 The study, family, and social and school blocks contain 6, 4, and 6 substantive predictors,
 respectively, before adding missingness indicators. Blocks with different numbers of
@@ -373,15 +380,22 @@ These patterns suggest topics for further investigation in documented student
 records, with practical decisions about changing attendance or support requiring evidence
 that can establish an intervention's effects.
 
+\section*{Generative AI Disclosure}
+ChatGPT assisted with code review, visual design, drafting and revision. The analysis
+notebook and exports document the basis for the reported results.
+
+\IEEEtriggeratref{2}
 \begin{thebibliography}{00}
 \bibitem{dataset} lainguyn123, \emph{Student Performance Factors}, Kaggle. [Online].
 Available: \url{https://www.kaggle.com/datasets/lainguyn123/student-performance-factors}
 \bibitem{attendance} M. Cred\'e, S. G. Roch, and U. M. Kieszczynka,
 \textquotedblleft Class attendance in college: A meta-analytic review of the relationship of class
 attendance with grades and student characteristics,\textquotedblright{}
-\emph{Review of Educational Research}, 2010, doi: 10.3102/0034654310362998.
+\emph{Review of Educational Research}, vol. 80, no. 2, pp. 272--295, 2010,
+doi: 10.3102/0034654310362998.
 \bibitem{parents} X. Fan and M. Chen, \textquotedblleft Parental involvement and students' academic
-achievement: A meta-analysis,\textquotedblright{} \emph{Educational Psychology Review}, 2001,
+achievement: A meta-analysis,\textquotedblright{} \emph{Educational Psychology Review},
+vol. 13, pp. 1--22, 2001,
 doi: 10.1023/A:1009048817385.
 \bibitem{peers} G. C. Winston and D. J. Zimmerman,
 \textquotedblleft Peer effects in higher education,\textquotedblright{}

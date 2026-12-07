@@ -6,3 +6,6 @@ scikit-learn==1.9.1
 notebook==7.6.5
 ipykernel==7.4.0
 nbconvert==7.17.2
+scipy==1.18.1
+# Official pure-Python wheel for the Matplotlib PDF font subsetter.
+fonttools @ https://files.pythonhosted.org/packages/43/ef/3575cacafe63d7d78b639e815bb3637cd0a66c6365efc5aed636a92cdb12/fonttools-4.69.1-py3-none-any.whl#sha256=20e9dfac71694d9eeae48bb53c877bdf43b914794d69a769940728a1929cc835
