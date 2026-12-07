@@ -31,18 +31,13 @@ residual diagnostics
 
 \section{Introduction, Related Work and Research Question}
 \subsection{Introduction}
-Exam scores capture one aspect of academic performance. Their association with attendance
-may coexist with differences in earlier achievement, family support, or access to resources.
-A plot describes the observed pattern, while adjusted regression estimates an association
-among records with the same values of the other included predictors.
-
-This study uses the Student Performance Factors dataset distributed on Kaggle~\cite{dataset}.
-It examines two levels of evidence. At the predictor level, coefficients describe conditional
-score differences in interpretable units. At the block level, a comparison of nested models
-shows how much the measured fit changes as categories of predictors enter the model. The
-visual analysis links these estimates to the observed data and assesses where the fitted
-model makes large errors. This combination is especially useful when a summary of average
-fit can obscure an unusual part of the score distribution.
+Students' exam results are one measure of academic performance. The Student Performance
+Factors dataset distributed on Kaggle records this outcome as
+\texttt{Exam\_Score}~\cite{dataset}.
+The primary aim is to compare how study habits, family background, and the social
+and school environment are associated with exam scores after accounting for baseline
+controls. We compare contributions to model fit across groups and report conditional
+score differences for selected predictors.
 
 \subsection{Related work}
 Attendance has been studied as a correlate of academic performance. In a meta-analysis of
@@ -80,20 +75,43 @@ We found zero exact duplicates and zero missing outcome values.
 We retained the recorded score of 101 because the official scale remains unverified.
 A sensitivity refit restricted scores to the 0--100 range.
 
-We fitted four nested ordinary least squares (OLS) models.
-The baseline included previous scores, gender and learning-disability status.
-We then added three blocks. Study habits included hours studied, attendance, sleep, tutoring,
-motivation and physical activity. Family background included parental involvement, family income,
-parental education and access to resources. The social and school block included peer influence,
-extracurricular participation, school type, distance from home, internet access and teacher quality.
+The CSV has a fixed set of columns, all used in the analysis as the outcome or predictors.
+We fitted four nested ordinary least squares (OLS) models. After the baseline controls,
+the author-defined blocks group learner routines and engagement, household circumstances
+and support, and the social and school setting (Table~\ref{tab:variables}). Some measures
+span domains, so the block comparisons depend on these assignments.
 Binary predictors used 0/1 coding. The 0/1/2 coding of ordinal predictors assumes equal changes
 between adjacent levels. Missing values in teacher quality, parental education and distance from home
 were assigned the rounded median code for that variable. We included a missingness indicator for
 each of these predictors and refitted the model on complete cases as a sensitivity check.
 
-Previous scores represent recorded prior achievement. Some fields, including access
-to learning resources, could belong to another domain. We held block membership
-fixed throughout the analysis.
+Tutoring and motivation were grouped with study engagement. Learning resources were
+grouped with family support and internet access with learning infrastructure. These
+measures can also reflect provision or support from other domains.
+
+\begin{table}[t]
+\centering
+\caption{Predictor blocks and coding used in the full model. The summary lists
+source predictors. Missingness indicators enter the block of their parent variable.}
+\label{tab:variables}
+\small
+\begin{tabular}{@{}p{.24\columnwidth}p{.70\columnwidth}@{}}
+\toprule
+Block & Predictors by coding \\
+\midrule
+Controls & C: previous scores. B: gender, learning disabilities. \\
+Study habits & C: study hours, attendance, sleep hours, tutoring sessions, physical activity.
+O: motivation. \\
+Family background & O: parental involvement, family income, parental education, resource access. \\
+Social and school & O: peer influence, distance from home, teacher quality.
+B: extracurricular activities, school type, internet access. \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\footnotesize C = continuous model term, O = ordinal (0/1/2),
+B = binary (0/1).}
+\end{table}
 
 \begin{figure*}[t]
 \centering
@@ -347,17 +365,13 @@ records. Interpreting the coefficients as the expected consequences of changing 
 family support or peer exposure would require stronger evidence and an appropriate design.
 
 \section{Conclusion}
-In the Student Performance Factors dataset, study habits contributed most to in-sample
-fit among the specified predictor blocks. Attendance and study time had positive adjusted
-associations with exam scores. Parental involvement and peer influence also had positive
-conditional associations under the ordinal coding used here. The direction of the
-displayed estimates persisted across the sensitivity checks.
-
-The residual tail and fold-to-fold variation qualify the apparent fit of the model.
-The primary analysis retains the full dataset used for estimation, and the diagnostics
-show where it describes outcomes least well. Future work should verify the data provenance
-and exam scale, reassess the ordinal coding, and evaluate these conditional associations
-in independent data with a documented sampling and scoring process.
+In this dataset, study habits had the largest association with exam scores at block level,
+as measured by loss of in-sample fit when omitted, and the family and social and school
+blocks also contributed to fit. After adjustment, attendance, study hours, parental
+involvement and peer influence were each positively associated with exam scores.
+These patterns suggest topics for further investigation in documented student
+records, with practical decisions about changing attendance or support requiring evidence
+that can establish an intervention's effects.
 
 \begin{thebibliography}{00}
 \bibitem{dataset} lainguyn123, \emph{Student Performance Factors}, Kaggle. [Online].

@@ -35,12 +35,15 @@ The cell IDs below identify the code cells in `analysis.ipynb`. Each figure is e
 | 4. Descriptives · `b640c04f` | `tables/table1_numeric_descriptives.csv`, `tables/table1_categorical_descriptives.csv` |
 | 4. Exploratory plots · `0693c10e` | `figures/fig2_eda.{pdf,png}` |
 | 5. Nested models · `1435a5dc` | `tables/table2_nested_models.csv` |
+| 5. Variable dictionary · `variable-dictionary` | `tables/variable_dictionary.csv` |
 | 5. Block contribution · `d1e33ba1` | `tables/table3_block_contribution.csv`, `figures/fig3_delta_r2.{pdf,png}` |
 | 6. Coefficients · `005846b4` | `tables/table4_full_model_raw_coefficients.csv`, `tables/table5_standardised_coefficients.csv`, `figures/fig4_forest.{pdf,png}` |
 | 7. Diagnostics · `ecae0196` | `tables/table6_vif.csv`, `figures/fig5_diagnostics.{pdf,png}` |
 | 7. Robust SE, sensitivity refits and cross-validation · `7ab0da12` | `tables/table7_robust_se.csv`, `tables/table8_sensitivity_complete_case.csv`, `tables/table9_sensitivity_score_range.csv`, `tables/sensitivity_fit_summary.csv`, `tables/table10_cross_validation.csv` |
 | 10. Residual follow-up · `residual-followup` | `tables/largest_residuals.csv`, `tables/residual_sensitivity.csv`, `tables/residual_summary.csv` |
 | 10. Slide charts · `slide-charts` | `tables/slide_attendance.csv`, `tables/slide_contrasts.csv`, `tables/slide_blocks.csv`, `figures/slide_1_attendance.{pdf,png}`, `figures/slide_2_adjusted_associations.{pdf,png}`, `figures/slide_3_block_comparison.{pdf,png}` |
+
+The variable dictionary lists fitted predictor terms, including derived missingness indicators. It uses model names such as `Gender_Male` and `School_Public`. The outcome `Exam_Score` is documented separately.
 
 ## Paper draft and diagnostic follow-up
 

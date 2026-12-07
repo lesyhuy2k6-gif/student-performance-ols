@@ -1,0 +1,23 @@
+Variable,Block,Coding,Reason
+Previous_Scores,Controls,continuous,Earlier scores represent prior achievement in the baseline controls.
+Gender_Male,Controls,binary 0/1,Recorded gender is included as a baseline demographic control.
+Learning_Disabilities,Controls,binary 0/1,Recorded learning-disability status is included as a baseline learner characteristic.
+Hours_Studied,Study habits,continuous,Study hours measure the time students devote to studying.
+Attendance,Study habits,continuous,Attendance measures students' regular participation in class.
+Sleep_Hours,Study habits,continuous,Sleep duration represents a daily routine relevant to study readiness.
+Tutoring_Sessions,Study habits,continuous,"Tutoring sessions measure engagement in additional study, even when tutoring is arranged by families or schools."
+Motivation_Level,Study habits,ordinal 0/1/2,"Motivation represents the learner's orientation toward studying, which can also reflect family and school context."
+Physical_Activity,Study habits,continuous,Physical activity is a personal routine grouped with habits that accompany studying.
+Parental_Involvement,Family background,ordinal 0/1/2,Parental involvement measures support for learning within the family context.
+Family_Income,Family background,ordinal 0/1/2,Family income represents household socioeconomic circumstances.
+Parental_Education_Level,Family background,ordinal 0/1/2,Parental education describes the household's educational background.
+Access_to_Resources,Family background,ordinal 0/1/2,Access to resources represents material support for learning and may also reflect school provision.
+Parental_Education_Level_missing,Family background,binary 0/1,The indicator shares the block of Parental_Education_Level and marks whether that predictor was missing.
+Peer_Influence,Social & school environment,ordinal 0/1/2,Peer influence represents the student's immediate social environment.
+Extracurricular_Activities,Social & school environment,binary 0/1,Extracurricular participation represents engagement in organised activities beyond classes.
+School_Public,Social & school environment,binary 0/1,School type describes the institution in which the student learns.
+Distance_from_Home,Social & school environment,ordinal 0/1/2,Distance from home represents the accessibility of the school environment.
+Internet_Access,Social & school environment,binary 0/1,Internet access describes the infrastructure of the learning environment and may also reflect household resources.
+Teacher_Quality,Social & school environment,ordinal 0/1/2,Teacher quality describes the instructional environment at school.
+Distance_from_Home_missing,Social & school environment,binary 0/1,The indicator shares the block of Distance_from_Home and marks whether that predictor was missing.
+Teacher_Quality_missing,Social & school environment,binary 0/1,The indicator shares the block of Teacher_Quality and marks whether that predictor was missing.
