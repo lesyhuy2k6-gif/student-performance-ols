@@ -9,28 +9,33 @@
 \definecolor{oiSky}{HTML}{56B4E9}
 \definecolor{oiOrange}{HTML}{E69F00}
 \definecolor{oiGreen}{HTML}{009E73}
-\definecolor{oiInk}{HTML}{13253A}
-\definecolor{deckMuted}{HTML}{435972}
-\definecolor{deckRule}{HTML}{DBE5ED}
-\definecolor{deckTint}{HTML}{EDF5FA}
-\definecolor{coverNavy}{HTML}{11263B}
-\definecolor{coverPanel}{HTML}{1C354C}
-\definecolor{coverSoft}{HTML}{C7DCEB}
-\setbeamercolor{normal text}{fg=oiInk,bg=white}
-\setbeamercolor{frametitle}{fg=oiInk,bg=white}
-\setbeamercolor{structure}{fg=oiBlue}
-\setbeamercolor{block title}{fg=oiBlue,bg=deckTint}
+\definecolor{oiInk}{HTML}{290505}
+\definecolor{deckMuted}{HTML}{48635A}
+\definecolor{deckRule}{HTML}{B9DFD0}
+\definecolor{deckTint}{HTML}{D5EFE4}
+\definecolor{coverNavy}{HTML}{EDF4F2}
+\definecolor{coverPanel}{HTML}{C9EBDD}
+\definecolor{coverSoft}{HTML}{290505}
+\definecolor{sampleGreen}{HTML}{01B575}
+\definecolor{sampleOrange}{HTML}{F6562A}
+\definecolor{sampleGold}{HTML}{FEC700}
+\definecolor{sampleDark}{HTML}{007C52}
+\setbeamercolor{normal text}{fg=oiInk,bg=coverNavy}
+\setbeamercolor{background canvas}{bg=coverNavy}
+\setbeamercolor{frametitle}{fg=oiInk,bg=coverNavy}
+\setbeamercolor{structure}{fg=sampleDark}
+\setbeamercolor{block title}{fg=sampleDark,bg=deckTint}
 \setbeamercolor{block body}{fg=oiInk,bg=deckTint}
-\setbeamercolor{footline}{fg=deckMuted,bg=white}
+\setbeamercolor{footline}{fg=deckMuted,bg=coverNavy}
 \setbeamercolor{panel}{fg=oiInk,bg=deckTint}
-\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
 \setbeamersize{text margin left=9mm,text margin right=9mm}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{frametitle}{%
   \nointerlineskip
   \begin{beamercolorbox}[wd=\paperwidth,leftskip=9mm,rightskip=9mm,sep=0pt]{frametitle}
     \vspace*{2.6mm}
-    \noindent{\color{oiBlue}\rule{9mm}{1.1pt}}\par\vspace{.7mm}
+    \noindent{\color{sampleGreen}\rule{14mm}{2.5pt}}{\color{sampleOrange}\rule{5mm}{2.5pt}}\par\vspace{.7mm}
     \usebeamerfont{frametitle}\strut\insertframetitle\strut\par
     \vspace{1.5mm}
   \end{beamercolorbox}}
@@ -39,13 +44,13 @@
   \leavevmode
   \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.4ex,leftskip=9mm,rightskip=9mm]{footline}%
   \noindent{\color{deckRule}\rule{\dimexpr\paperwidth-18mm\relax}{.35pt}}\par
-  \scriptsize \textbf{Beyond Grades}\enspace\textbar\enspace\decksection\hfill\insertframenumber
+  \scriptsize \textbf{Beyond Grades}\enspace\textbar\enspace\decksection\hfill\href{https://github.com/lesyhuy2k6-gif/student-performance-ols}{\textcolor{sampleDark}{GitHub repository}}\enspace\textbar\enspace\insertframenumber
   \end{beamercolorbox}}
 \newcommand{\source}[1]{\par\smallskip{\scriptsize\color{deckMuted}#1\par}}
 \newcommand{\chart}[2]{\centering\includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}\par}
 \newcommand{\panel}[2]{%
-  \begin{beamercolorbox}[wd=\linewidth,sep=2mm]{panel}
-    {\small\bfseries\color{oiBlue}#1\par}\smallskip
+  \begin{beamercolorbox}[wd=\linewidth,sep=3mm,rounded=true]{panel}
+    {\small\bfseries\color{sampleDark}#1\par}\smallskip
     {\small #2\par}
   \end{beamercolorbox}}
 
@@ -55,16 +60,18 @@
 \begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
   \begin{scope}[shift={(current page.south west)}]
-  \fill[coverPanel] (103,0) rectangle (160,90);
-  \fill[oiSky] (9,74) rectangle (18,74.7);
+  \fill[sampleGreen,rounded corners=3mm] (104,5) rectangle (155,85);
+  \fill[sampleOrange,rounded corners=1.5mm] (9,73) rectangle (32,74.8);
+  \fill[sampleGold] (151,81) circle[radius=2mm];
+
   \node[anchor=west,inner sep=0pt,text=coverSoft,font=\small\bfseries] at (9,79)
     {Data Visualisation Research Defence};
-  \node[anchor=west,inner sep=0pt,text=white,font=\fontsize{32}{34}\selectfont\bfseries]
+  \node[anchor=west,inner sep=0pt,text=oiInk,font=\fontsize{32}{34}\selectfont\bfseries]
     at (9,61) {Beyond Grades};
   \node[anchor=west,inner sep=0pt,text=coverSoft,align=left,text width=85mm,font=\large]
     at (9,46) {Exploring Factors Associated with\\Student Academic Performance};
-  \draw[coverSoft!40!coverNavy] (9,31) -- (92,31);
-  \node[anchor=west,inner sep=0pt,text=white,font=\normalsize\bfseries] at (9,24)
+  \draw[sampleGreen!50!coverNavy] (9,31) -- (92,31);
+  \node[anchor=west,inner sep=0pt,text=oiInk,font=\normalsize\bfseries] at (9,24)
     {Le Sy Huy};
   \node[anchor=west,inner sep=0pt,text=coverSoft,font=\small] at (9,18)
     {Student ID 11247296 \enspace\textbar\enspace Artificial Intelligence 66B};
@@ -73,15 +80,17 @@
   \node[anchor=west,inner sep=0pt,text=coverSoft,font=\small] at (9,8)
     {Course instructor: Ngo Thai Hoa};
   \foreach \y/\factor/\accent in {
-    67/Study habits/oiSky,55/Family background/oiOrange,43/Social \& school/oiGreen}{
+    67/Study habits/white,55/Family background/white,43/Social \& school/white}{
     \fill[\accent] (111,\y) circle[radius=1mm];
     \node[anchor=west,inner sep=0pt,text=white,font=\small] at (115,\y) {\factor};
     \draw[\accent,semithick] (146,\y)--(150,\y)--(150,34);
   }
   \draw[coverSoft,semithick] (150,34)--(135,34)--(135,28.5);
-  \node[draw=coverSoft!55!coverPanel,fill=coverNavy,rounded corners=1.4mm,
-    minimum width=37mm,minimum height=9mm,text=white,font=\small\bfseries] at (135,24)
+  \node[draw=white,fill=white,rounded corners=2mm,
+    minimum width=37mm,minimum height=9mm,text=oiInk,font=\small\bfseries] at (135,24)
     {Exam score};
+  \node[anchor=center,fill=sampleDark,rounded corners=1.6mm,inner xsep=3mm,inner ysep=1.5mm,text=white,font=\scriptsize\bfseries,align=center] at (129.5,12)
+    {\href{https://github.com/lesyhuy2k6-gif/student-performance-ols}{Open GitHub repository}};
   \end{scope}
 \end{tikzpicture}
 \end{frame}}
@@ -249,6 +258,11 @@ Family and social or school factors also contribute.
 \column{.41\textwidth}
 \panel{Implication}{These patterns identify questions to test in documented student records.}
 \end{columns}
+\medskip
+\begin{beamercolorbox}[wd=\linewidth,sep=2mm,rounded=true]{panel}
+{\small\bfseries\color{sampleDark} Reproducible work on GitHub}\par
+{\footnotesize\href{https://github.com/lesyhuy2k6-gif/student-performance-ols}{\textcolor{sampleDark}{\textsf{github.com/lesyhuy2k6-gif/student-performance-ols}}}}
+\end{beamercolorbox}
 \end{frame}
 
 \appendix
